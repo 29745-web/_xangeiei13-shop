@@ -1,0 +1,1778 @@
+{
+  "products": [
+    {
+      "id": "prod-cl-slash-01",
+      "sku": "CL-POLO-024",
+      "name": "CROWNLINE Signature Slash Polo",
+      "subtitle": "เสื้อโปโลลายเฉียงสปอร์ต รุ่นซิกเนเจอร์",
+      "category": "เสื้อโปโล",
+      "fabric": "Micro-Sport Dry-Fit 180gsm",
+      "price": 390,
+      "compareAtPrice": 490,
+      "silhouette": "polo-slash",
+      "colorways": [
+        {
+          "id": "cw-blaze",
+          "name": "Obsidian Blaze Orange",
+          "primaryColor": "#141518",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-cobalt",
+          "name": "Midnight Cobalt",
+          "primaryColor": "#111827",
+          "secondaryColor": "#2563EB",
+          "accentColor": "#F8FAFC"
+        },
+        {
+          "id": "cw-crimson",
+          "name": "Carbon Crimson",
+          "primaryColor": "#18181B",
+          "secondaryColor": "#DC2626",
+          "accentColor": "#F4F4F5"
+        }
+      ],
+      "stockBySize": {
+        "S": 18,
+        "M": 32,
+        "L": 40,
+        "XL": 28,
+        "2XL": 14,
+        "3XL": 8
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": true,
+      "active": true,
+      "tag": "รุ่นซิกเนเจอร์",
+      "posterImage": "/assets/aistudio/image_140aeed0.png",
+      "description": "เสื้อโปโลดีไซน์ซิกเนเจอร์ของ CROWNLINE โดดเด่นด้วยลายเฉียงคมชัดระดับพรีเมียม ผ้าไมโครสปอร์ตระบายอากาศดีเยี่ยม ใส่สบายไม่ร้อน เหมาะสำหรับนักเรียน นักศึกษา เสื้อรุ่น และทุกกิจกรรม สามารถสกรีนชื่อและหมายเลขด้านหลังได้",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-classic-02",
+      "sku": "CL-POLO-102",
+      "name": "CROWNLINE Heritage Ribbed Polo",
+      "subtitle": "เสื้อโปโลคลาสสิกขลิบปกสองเส้น",
+      "category": "เสื้อโปโล",
+      "fabric": "Combed Cotton Piqué 210gsm",
+      "price": 420,
+      "compareAtPrice": 520,
+      "silhouette": "polo-classic",
+      "colorways": [
+        {
+          "id": "cw-chalk-orange",
+          "name": "Chalk White / Blaze",
+          "primaryColor": "#F4F4F2",
+          "secondaryColor": "#18181B",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-onyx-gold",
+          "name": "Onyx Black / Champagne",
+          "primaryColor": "#141518",
+          "secondaryColor": "#EAB308",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-forest",
+          "name": "British Forest / Cream",
+          "primaryColor": "#143326",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#D97706"
+        }
+      ],
+      "stockBySize": {
+        "S": 15,
+        "M": 24,
+        "L": 30,
+        "XL": 20,
+        "2XL": 10,
+        "3XL": 6
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": true,
+      "active": true,
+      "tag": "ขายดี",
+      "description": "ทรงสุภาพร่วมสมัย ปกทอแน่นไม่ม้วน พร้อมขลิบสีทูโทนและตรามงกุฎ CROWNLINE ที่อกซ้าย เนื้อผ้าปิเก้ทอละเอียด ใส่เรียน ใส่ทำงาน หรือใส่กิจกรรมองค์กรได้ทุกโอกาส",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-stripe-03",
+      "sku": "CL-POLO-205",
+      "name": "Apex Side-Panel Tech Polo",
+      "subtitle": "เสื้อโปโลตัดต่อแถบข้างแอคทีฟ",
+      "category": "เสื้อโปโล",
+      "fabric": "Aero-Mesh Cooling Polyester",
+      "price": 380,
+      "silhouette": "polo-stripe",
+      "colorways": [
+        {
+          "id": "cw-graphite-amber",
+          "name": "Graphite / Blaze Orange",
+          "primaryColor": "#1F2329",
+          "secondaryColor": "#F97316",
+          "accentColor": "#E5E7EB"
+        },
+        {
+          "id": "cw-ivory-navy",
+          "name": "Ivory / Deep Navy",
+          "primaryColor": "#F1F5F9",
+          "secondaryColor": "#1E3A8A",
+          "accentColor": "#F97316"
+        }
+      ],
+      "stockBySize": {
+        "S": 12,
+        "M": 20,
+        "L": 25,
+        "XL": 18,
+        "2XL": 12,
+        "3XL": 5
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": false,
+      "active": true,
+      "description": "ออกแบบแถบตัดต่อด้านข้างช่วยพรางหุ่นให้ดูเพรียวกระชับ พร้อมเนื้อผ้าตาข่ายระบายความร้อนไวเป็นพิเศษ เหมาะกับกิจกรรมกลางแจ้งและทีมสตาฟ",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-varsity-04",
+      "sku": "CL-POLO-308",
+      "name": "Campus Raglan Varsity Polo",
+      "subtitle": "เสื้อโปโลแขนสโลปสไตล์แคมปัส",
+      "category": "เสื้อโปโล",
+      "fabric": "Soft-Touch CVC Piqué 200gsm",
+      "price": 410,
+      "silhouette": "polo-varsity",
+      "colorways": [
+        {
+          "id": "cw-obsidian-stone",
+          "name": "Obsidian / Warm Stone",
+          "primaryColor": "#18181B",
+          "secondaryColor": "#E7E5E4",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-navy-orange",
+          "name": "Midnight / Tangerine",
+          "primaryColor": "#0F172A",
+          "secondaryColor": "#EA580C",
+          "accentColor": "#FFFFFF"
+        }
+      ],
+      "stockBySize": {
+        "S": 10,
+        "M": 22,
+        "L": 26,
+        "XL": 16,
+        "2XL": 8,
+        "3XL": 4
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": false,
+      "active": true,
+      "tag": "คอลเลกชันใหม่",
+      "description": "แรงบันดาลใจจากชุดทีมมหาวิทยาลัย ตัดต่อแขนสโลปทูโทนเคลื่อนไหวคล่องตัว พร้อมคาดเส้นแถบอกที่ช่วยขับโลโก้มงกุฎให้โดดเด่น",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-tee-05",
+      "sku": "CL-TEE-401",
+      "name": "CROWNLINE Heavyweight Box Tee",
+      "subtitle": "เสื้อยืดโอเวอร์ไซส์ทรงสตรีท 260gsm",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "100% Heavy Combed Cotton 260gsm",
+      "price": 350,
+      "compareAtPrice": 450,
+      "silhouette": "tshirt-oversize",
+      "colorways": [
+        {
+          "id": "cw-charcoal-orange",
+          "name": "Washed Charcoal / Orange",
+          "primaryColor": "#1C1D21",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FAFAFA"
+        },
+        {
+          "id": "cw-bone-black",
+          "name": "Bone White / Jet Black",
+          "primaryColor": "#F2F0EC",
+          "secondaryColor": "#111215",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-sage-cream",
+          "name": "Olive Slate / Cream",
+          "primaryColor": "#2D362E",
+          "secondaryColor": "#F5F5F4",
+          "accentColor": "#FB923C"
+        }
+      ],
+      "stockBySize": {
+        "S": 20,
+        "M": 35,
+        "L": 42,
+        "XL": 30,
+        "2XL": 15,
+        "3XL": 10
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 50,
+      "featured": true,
+      "active": true,
+      "tag": "ยอดนิยม",
+      "description": "เสื้อยืดทรง Oversize ไหล่ตกสุดเท่ ผ้าคอตตอนหนา 260gsm อยู่ทรงสวยไม่ย้วย คอฟิตไม่ยืดง่าย พร้อมสกรีนกราฟิกด้านหลังคมชัด",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-minimal-06",
+      "sku": "CL-TEE-415",
+      "name": "Essential Crown Embroidered Tee",
+      "subtitle": "เสื้อยืดมินิมอลปักโลโก้มงกุฎ",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "Ultra-Soft Supima Blend 220gsm",
+      "price": 290,
+      "silhouette": "tshirt-minimal",
+      "colorways": [
+        {
+          "id": "cw-jet",
+          "name": "Jet Black",
+          "primaryColor": "#111215",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-pure-white",
+          "name": "Pure Chalk",
+          "primaryColor": "#FFFFFF",
+          "secondaryColor": "#111215",
+          "accentColor": "#F97316"
+        }
+      ],
+      "stockBySize": {
+        "S": 25,
+        "M": 40,
+        "L": 45,
+        "XL": 35,
+        "2XL": 20,
+        "3XL": 12
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": false,
+      "active": true,
+      "description": "ความเรียบง่ายที่ใส่ได้ทุกวัน เนื้อผ้านุ่มลื่นเป็นพิเศษ ปักตรามงกุฎ CROWNLINE ละเอียดประณีตที่หน้าอก",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-jersey-07",
+      "sku": "CL-JSP-501",
+      "name": "Velocity Pro E-Sport & Sport Jersey",
+      "subtitle": "เสื้อกีฬาและทีมอีสปอร์ตพิมพ์ลายทั้งตัว",
+      "category": "เสื้อกีฬา",
+      "fabric": "Sublimation Honeycomb Pro 150gsm",
+      "price": 360,
+      "compareAtPrice": 440,
+      "silhouette": "jersey-esport",
+      "colorways": [
+        {
+          "id": "cw-nitro-orange",
+          "name": "Nitro Black / Blaze",
+          "primaryColor": "#0E1014",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-cyber-blue",
+          "name": "Stealth / Electric Cobalt",
+          "primaryColor": "#111827",
+          "secondaryColor": "#0284C7",
+          "accentColor": "#E0F2FE"
+        }
+      ],
+      "stockBySize": {
+        "S": 16,
+        "M": 28,
+        "L": 34,
+        "XL": 24,
+        "2XL": 14,
+        "3XL": 8
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 40,
+      "featured": true,
+      "active": true,
+      "tag": "พิมพ์ชื่อ-เลขฟรีสไตล์",
+      "description": "เสื้อแข่งทรงคอวีปราดเปรียว ระบายเหงื่อแห้งไวภายในไม่กี่นาที สีสันคมชัดไม่ซีดจางตลอดอายุการใช้งาน เหมาะสำหรับกีฬาสี ทีมฟุตบอล และทีมอีสปอร์ต",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-hoodie-08",
+      "sku": "CL-HD-601",
+      "name": "CROWNLINE Heavy Fleece Club Hoodie",
+      "subtitle": "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม รุ่นคลับ",
+      "category": "เสื้อฮู้ดดี้",
+      "fabric": "Brushed Cotton Fleece 380gsm",
+      "price": 790,
+      "compareAtPrice": 950,
+      "silhouette": "hoodie-club",
+      "colorways": [
+        {
+          "id": "cw-obsidian-hood",
+          "name": "Obsidian / Blaze Trim",
+          "primaryColor": "#121316",
+          "secondaryColor": "#F97316",
+          "accentColor": "#F4F4F5"
+        },
+        {
+          "id": "cw-ash-hood",
+          "name": "Heather Ash / Charcoal",
+          "primaryColor": "#D4D4D8",
+          "secondaryColor": "#18181B",
+          "accentColor": "#F97316"
+        }
+      ],
+      "stockBySize": {
+        "S": 8,
+        "M": 14,
+        "L": 18,
+        "XL": 15,
+        "2XL": 8,
+        "3XL": 4
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 80,
+      "featured": false,
+      "active": true,
+      "tag": "ลิมิเต็ด",
+      "description": "ฮู้ดดี้ผ้าฟลีซหนานุ่มพิเศษ 380gsm ทรงกล่องสวยมีฮู้ดสองชั้น พร้อมกระเป๋าจิงโจ้ด้านหน้าและสกรีน CROWNLINE ด้านหลังสุดโดดเด่น",
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-emerald-09",
+      "sku": "CL-POLO-320",
+      "name": "Royal Emerald Slash Polo",
+      "subtitle": "เสื้อโปโลลายเฉียงโทนเขียวมรกต-ทองแชมเปญ",
+      "category": "เสื้อโปโล",
+      "fabric": "Micro-Sport Dry-Fit 185gsm",
+      "price": 420,
+      "compareAtPrice": 520,
+      "silhouette": "polo-slash",
+      "colorways": [
+        {
+          "id": "cw-emerald-gold",
+          "name": "Emerald Green / Champagne Gold",
+          "primaryColor": "#0F3D2E",
+          "secondaryColor": "#D97706",
+          "accentColor": "#FEF3C7"
+        },
+        {
+          "id": "cw-navy-blaze",
+          "name": "Deep Navy / Blaze Orange",
+          "primaryColor": "#0F172A",
+          "secondaryColor": "#F97316",
+          "accentColor": "#F8FAFC"
+        },
+        {
+          "id": "cw-obsidian-mint",
+          "name": "Obsidian / Cyber Mint",
+          "primaryColor": "#141518",
+          "secondaryColor": "#10B981",
+          "accentColor": "#FFFFFF"
+        }
+      ],
+      "stockBySize": {
+        "S": 16,
+        "M": 28,
+        "L": 36,
+        "XL": 24,
+        "2XL": 12,
+        "3XL": 8
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": true,
+      "active": true,
+      "tag": "มาใหม่",
+      "description": "ลายเฉียงสปอร์ตรุ่นอัปเกรดโทนสีพรีเมียม ขับลุคให้ดูโดดเด่นทั้งในโรงเรียน กิจกรรมกีฬาสี และการออกงานทีม สกรีนชื่อและหมายเลขด้านหลังได้คมชัด",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-exec-10",
+      "sku": "CL-POLO-350",
+      "name": "Monochrome Executive Knit Polo",
+      "subtitle": "เสื้อโปโลทอนิตเรียบหรู สไตล์มินิมอลพรีเมียม",
+      "category": "เสื้อโปโล",
+      "fabric": "Fine Knit Cotton Piqué 220gsm",
+      "price": 460,
+      "compareAtPrice": 560,
+      "silhouette": "polo-classic",
+      "colorways": [
+        {
+          "id": "cw-mono-plat",
+          "name": "Jet Black / Platinum",
+          "primaryColor": "#141518",
+          "secondaryColor": "#94A3B8",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-ivory-slate",
+          "name": "Chalk Ivory / Deep Navy",
+          "primaryColor": "#F4F4F2",
+          "secondaryColor": "#1E293B",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-sand-espresso",
+          "name": "Warm Sand / Espresso",
+          "primaryColor": "#E7E0D6",
+          "secondaryColor": "#451A03",
+          "accentColor": "#D97706"
+        }
+      ],
+      "stockBySize": {
+        "S": 14,
+        "M": 22,
+        "L": 28,
+        "XL": 22,
+        "2XL": 10,
+        "3XL": 6
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 60,
+      "featured": false,
+      "active": true,
+      "tag": "พรีเมียม",
+      "description": "ทรงสมาร์ทแคชชวล เนื้อผ้าทอนิตนุ่มแน่นไม่ยับง่าย เหมาะกับใส่เรียน ใส่ทำงาน หรือเป็นเสื้อทีมรุ่นพรีเมียม",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-drift-11",
+      "sku": "CL-TEE-430",
+      "name": "Street Drift Oversize Tee",
+      "subtitle": "เสื้อยืดสตรีททรงหลวม แต่งแถบแขนทูโทน",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "100% Combed Cotton 250gsm",
+      "price": 370,
+      "compareAtPrice": 460,
+      "silhouette": "tshirt-oversize",
+      "colorways": [
+        {
+          "id": "cw-navy-neon",
+          "name": "Midnight Navy / Blaze Orange",
+          "primaryColor": "#172554",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-slate-white",
+          "name": "Steel Slate / Pure White",
+          "primaryColor": "#334155",
+          "secondaryColor": "#F8FAFC",
+          "accentColor": "#F97316"
+        },
+        {
+          "id": "cw-black-crimson",
+          "name": "Carbon Black / Crimson Red",
+          "primaryColor": "#111215",
+          "secondaryColor": "#EF4444",
+          "accentColor": "#FFFFFF"
+        }
+      ],
+      "stockBySize": {
+        "S": 20,
+        "M": 30,
+        "L": 38,
+        "XL": 28,
+        "2XL": 14,
+        "3XL": 8
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 50,
+      "featured": true,
+      "active": true,
+      "tag": "มาแรง",
+      "description": "เสื้อยืดโอเวอร์ไซส์ไหล่ตกแนวสตรีท ผ้าคอตตอนหนาอยู่ทรงสวย ไม่ร้อน ระบายอากาศดี แมตช์กับกางเกงคาร์โก้หรือยีนส์ได้ทุกลุค",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-cloud-12",
+      "sku": "CL-TEE-455",
+      "name": "Cloud Cream Minimal Graphic Tee",
+      "subtitle": "เสื้อยืดโทนเอิร์ธโทน เรียบเท่ใส่ง่ายทุกวัน",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "Soft-Wash Cotton Blend 210gsm",
+      "price": 320,
+      "silhouette": "tshirt-minimal",
+      "colorways": [
+        {
+          "id": "cw-cloud-black",
+          "name": "Cloud Cream / Obsidian",
+          "primaryColor": "#F2F0EC",
+          "secondaryColor": "#111215",
+          "accentColor": "#EA580C"
+        },
+        {
+          "id": "cw-smoke-orange",
+          "name": "Smoke Grey / Blaze",
+          "primaryColor": "#4B5563",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-white-cobalt",
+          "name": "Pure White / Cobalt Blue",
+          "primaryColor": "#FFFFFF",
+          "secondaryColor": "#2563EB",
+          "accentColor": "#111215"
+        }
+      ],
+      "stockBySize": {
+        "S": 24,
+        "M": 36,
+        "L": 40,
+        "XL": 30,
+        "2XL": 16,
+        "3XL": 10
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 50,
+      "featured": false,
+      "active": true,
+      "tag": "ใส่ง่ายทุกวัน",
+      "description": "เสื้อยืดโทนสีคลีนสไตล์เกาหลี-สตรีท เนื้อผ้านุ่มพิเศษซักแล้วไม่หด ป้ายทอ CROWNLINE ที่ชายเสื้อเพิ่มความประณีต",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-phoenix-13",
+      "sku": "CL-JSP-520",
+      "name": "Phoenix Fire Team Jersey",
+      "subtitle": "เสื้อกีฬาทีมรุ่นฟีนิกซ์ ลายวีสปอร์ตคมชัด",
+      "category": "เสื้อกีฬา",
+      "fabric": "Aero-Honeycomb Dry-Fit 155gsm",
+      "price": 390,
+      "compareAtPrice": 480,
+      "silhouette": "jersey-esport",
+      "colorways": [
+        {
+          "id": "cw-phoenix-red",
+          "name": "Inferno Red / Gold",
+          "primaryColor": "#18181B",
+          "secondaryColor": "#DC2626",
+          "accentColor": "#FACC15"
+        },
+        {
+          "id": "cw-violet-pulse",
+          "name": "Obsidian / Neon Violet",
+          "primaryColor": "#111827",
+          "secondaryColor": "#7C3AED",
+          "accentColor": "#F8FAFC"
+        },
+        {
+          "id": "cw-ice-blue",
+          "name": "Arctic White / Cyber Blue",
+          "primaryColor": "#F1F5F9",
+          "secondaryColor": "#0284C7",
+          "accentColor": "#0F172A"
+        }
+      ],
+      "stockBySize": {
+        "S": 18,
+        "M": 27,
+        "L": 36,
+        "XL": 26,
+        "2XL": 14,
+        "3XL": 8
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 40,
+      "featured": true,
+      "active": true,
+      "tag": "รุ่นทีมแข่ง",
+      "description": "ออกแบบสำหรับทีมฟุตบอล บาสเกตบอล กีฬาสี และอีสปอร์ต แห้งไว น้ำหนักเบา สีพิมพ์ซับลิเมชันไม่หลุดลอกตลอดการใช้งาน",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-cl-zip-14",
+      "sku": "CL-HD-620",
+      "name": "Midnight Street Club Hoodie",
+      "subtitle": "เสื้อฮู้ดดี้คลับผ้าฟลีซพรีเมียม สีทูโทนสุดเท่",
+      "category": "เสื้อฮู้ดดี้",
+      "fabric": "Heavy Brushed Fleece 400gsm",
+      "price": 850,
+      "compareAtPrice": 990,
+      "silhouette": "hoodie-club",
+      "colorways": [
+        {
+          "id": "cw-midnight-orange",
+          "name": "Midnight Navy / Blaze Trim",
+          "primaryColor": "#0F172A",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-olive-cream",
+          "name": "Military Olive / Warm Cream",
+          "primaryColor": "#2D3A2E",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#D97706"
+        },
+        {
+          "id": "cw-charcoal-gold",
+          "name": "Charcoal / Champagne Gold",
+          "primaryColor": "#27272A",
+          "secondaryColor": "#EAB308",
+          "accentColor": "#FFFFFF"
+        }
+      ],
+      "stockBySize": {
+        "S": 10,
+        "M": 16,
+        "L": 20,
+        "XL": 16,
+        "2XL": 10,
+        "3XL": 6
+      },
+      "allowCustomPrint": true,
+      "customPrintFee": 80,
+      "featured": true,
+      "active": true,
+      "tag": "คอลเลกชันใหม่",
+      "description": "ฮู้ดดี้รุ่นอัปเกรดผ้าหนา 400gsm อุ่นนุ่มอยู่ทรงสวย แต่งปลายแขนและสกรีนด้านหลังเด่นสะดุดตา ใส่เป็นเสื้อแก๊งหรือเสื้อรุ่นได้ลงตัว",
+      "createdAt": "2026-12-21T02:42:51.321Z",
+      "brand": "CROWNLINE",
+      "mediaKey": "crownline_lookbook"
+    },
+    {
+      "id": "prod-prl-mesh-01",
+      "sku": "PRL-POLO-101",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Classic Fit Mesh Polo",
+      "subtitle": "เสื้อโปโลคอตตอนปิเก้ทอตาข่าย รุ่นคลาสสิกไอคอนิก",
+      "category": "เสื้อโปโล",
+      "fabric": "100% Cotton Mesh Piqué 220gsm",
+      "price": 2490,
+      "costPrice": 1450,
+      "compareAtPrice": 3200,
+      "silhouette": "polo-classic",
+      "colorways": [
+        {
+          "id": "cw-prl-navy",
+          "name": "Classic Navy / Cream",
+          "primaryColor": "#14213D",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#C59B5F"
+        },
+        {
+          "id": "cw-prl-forest",
+          "name": "RL Forest Green / Gold",
+          "primaryColor": "#143326",
+          "secondaryColor": "#D4AF37",
+          "accentColor": "#F8FAFC"
+        },
+        {
+          "id": "cw-prl-burgundy",
+          "name": "Heritage Burgundy / Ivory",
+          "primaryColor": "#5B1A26",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#D4AF37"
+        },
+        {
+          "id": "cw-prl-ivory",
+          "name": "Ivory White / Navy",
+          "primaryColor": "#F6F4EE",
+          "secondaryColor": "#14213D",
+          "accentColor": "#C59B5F"
+        }
+      ],
+      "stockBySize": {
+        "S": 12,
+        "M": 20,
+        "L": 24,
+        "XL": 16,
+        "2XL": 8,
+        "3XL": 4
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": true,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "เสื้อโปโลรุ่นไอคอนิกของ Polo Ralph Lauren ตัดเย็บจากผ้า Cotton Mesh Piqué ระบายอากาศยอดเยี่ยม ปกทอแน่นทรงสวย ใส่ไปเลานจ์หรือออกงานก็ดูหรูมีระดับ",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "prod-prl-bigpony-02",
+      "sku": "PRL-POLO-108",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Custom Slim Big Pony Polo",
+      "subtitle": "เสื้อโปโลทรงเข้ารูป แขนขลิบสีและหมายเลขสไตล์สปอร์ตหรู",
+      "category": "เสื้อโปโล",
+      "fabric": "Stretch Cotton Piqué 215gsm",
+      "price": 2790,
+      "costPrice": 1600,
+      "compareAtPrice": 3590,
+      "silhouette": "polo-varsity",
+      "colorways": [
+        {
+          "id": "cw-prl-bp-black",
+          "name": "Jet Black / Champagne",
+          "primaryColor": "#121316",
+          "secondaryColor": "#D4AF37",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-prl-bp-royal",
+          "name": "Newport Navy / Crimson",
+          "primaryColor": "#0F1E3B",
+          "secondaryColor": "#991B1B",
+          "accentColor": "#F5EFE6"
+        },
+        {
+          "id": "cw-prl-bp-white",
+          "name": "Chalk White / British Green",
+          "primaryColor": "#F8F6F1",
+          "secondaryColor": "#143326",
+          "accentColor": "#C59B5F"
+        }
+      ],
+      "stockBySize": {
+        "S": 10,
+        "M": 16,
+        "L": 18,
+        "XL": 12,
+        "2XL": 6,
+        "3XL": 3
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": true,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "ทรง Custom Slim Fit ให้ลุคเพรียวคมชัด ผสานเสน่ห์สปอร์ตคลาสสิกด้วยแถบสีตัดขอบและสัมผัสผ้านุ่มยืดหยุ่น เคลื่อนไหวสบายตลอดคืน",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "prod-prl-tipping-03",
+      "sku": "PRL-POLO-115",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Lounge Tipped Collar Polo",
+      "subtitle": "เสื้อโปโลคอปกขลิบคู่ โทนคลับเลานจ์สุดคลาสสิก",
+      "category": "เสื้อโปโล",
+      "fabric": "Mercerized Soft Cotton 230gsm",
+      "price": 2990,
+      "costPrice": 1750,
+      "compareAtPrice": 3890,
+      "silhouette": "polo-stripe",
+      "colorways": [
+        {
+          "id": "cw-prl-tip-emerald",
+          "name": "Dark Emerald / Ivory Gold",
+          "primaryColor": "#0E3529",
+          "secondaryColor": "#D4AF37",
+          "accentColor": "#F5EFE6"
+        },
+        {
+          "id": "cw-prl-tip-charcoal",
+          "name": "Espresso Charcoal / Amber",
+          "primaryColor": "#231F1D",
+          "secondaryColor": "#B45309",
+          "accentColor": "#F5EFE6"
+        }
+      ],
+      "stockBySize": {
+        "S": 8,
+        "M": 14,
+        "L": 16,
+        "XL": 10,
+        "2XL": 5,
+        "3XL": 2
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": true,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "ผ้า Mercerized Cotton เงาสวยสัมผัสนุ่มลื่น ดีไซน์ขลิบปกและแถบข้างเรียบหรู เหมาะสำหรับใส่ดินเนอร์และนั่งชิลที่บาร์",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "prod-prl-tee-04",
+      "sku": "PRL-TEE-204",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Heritage Jersey Crewneck Tee",
+      "subtitle": "เสื้อยืดคอกลมคอตตอนเนื้อนุ่ม ทรงคลาสสิกพรีเมียม",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "100% Combed Jersey Cotton 200gsm",
+      "price": 1690,
+      "costPrice": 920,
+      "compareAtPrice": 2290,
+      "silhouette": "tshirt-minimal",
+      "colorways": [
+        {
+          "id": "cw-prl-tee-navy",
+          "name": "Heritage Navy / Gold",
+          "primaryColor": "#14213D",
+          "secondaryColor": "#C59B5F",
+          "accentColor": "#FFFFFF"
+        },
+        {
+          "id": "cw-prl-tee-cream",
+          "name": "Antique Cream / Forest",
+          "primaryColor": "#F3EFE6",
+          "secondaryColor": "#143326",
+          "accentColor": "#14213D"
+        },
+        {
+          "id": "cw-prl-tee-wine",
+          "name": "Merlot Wine / Cream",
+          "primaryColor": "#5B1A26",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#D4AF37"
+        }
+      ],
+      "stockBySize": {
+        "S": 16,
+        "M": 24,
+        "L": 28,
+        "XL": 18,
+        "2XL": 10,
+        "3XL": 6
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": false,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "เสื้อยืดคลาสสิกใส่ง่ายทุกวัน เนื้อผ้า Jersey นุ่มละเอียด ระบายอากาศดี ทรงพอดีตัวแมตช์กับแจ็กเก็ตหรือกางเกงชิโน่ได้ลงตัว",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "prod-prl-club-05",
+      "sku": "PRL-TEE-219",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Relaxed Estate Tee",
+      "subtitle": "เสื้อยืดทรงหลวมคอตตอนหนา สไตล์ Old Money สบายตัว",
+      "category": "เสื้อยืดสตรีท",
+      "fabric": "Heavyweight Heritage Cotton 240gsm",
+      "price": 1890,
+      "costPrice": 1050,
+      "compareAtPrice": 2490,
+      "silhouette": "tshirt-oversize",
+      "colorways": [
+        {
+          "id": "cw-prl-est-forest",
+          "name": "Hunter Green / Cream",
+          "primaryColor": "#1B3A2D",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#C59B5F"
+        },
+        {
+          "id": "cw-prl-est-black",
+          "name": "Obsidian Black / Brass",
+          "primaryColor": "#141518",
+          "secondaryColor": "#C59B5F",
+          "accentColor": "#F8FAFC"
+        }
+      ],
+      "stockBySize": {
+        "S": 12,
+        "M": 18,
+        "L": 22,
+        "XL": 14,
+        "2XL": 8,
+        "3XL": 4
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": false,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "ทรง Relaxed สุดเท่ ผ้าคอตตอนหนาอยู่ทรงสวย สไตล์ Old Money เรียบหรู ดูดีแบบไม่ต้องพยายาม",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "prod-prl-hoodie-06",
+      "sku": "PRL-HD-301",
+      "brand": "Polo Ralph Lauren",
+      "name": "Polo Ralph Lauren Club Fleece Pullover Hoodie",
+      "subtitle": "เสื้อฮู้ดดี้ผ้าฟลีซหนานุ่ม โทนคลับเฮาส์หรูหรา",
+      "category": "เสื้อฮู้ดดี้",
+      "fabric": "Luxury Brushed Cotton Fleece 360gsm",
+      "price": 3890,
+      "costPrice": 2250,
+      "compareAtPrice": 4900,
+      "silhouette": "hoodie-club",
+      "colorways": [
+        {
+          "id": "cw-prl-hd-navy",
+          "name": "Estate Navy / Gold Trim",
+          "primaryColor": "#14213D",
+          "secondaryColor": "#C59B5F",
+          "accentColor": "#F5EFE6"
+        },
+        {
+          "id": "cw-prl-hd-burgundy",
+          "name": "Bordeaux Wine / Ivory",
+          "primaryColor": "#4A1520",
+          "secondaryColor": "#F5EFE6",
+          "accentColor": "#D4AF37"
+        },
+        {
+          "id": "cw-prl-hd-forest",
+          "name": "Dark Pine / Champagne",
+          "primaryColor": "#143326",
+          "secondaryColor": "#D4AF37",
+          "accentColor": "#F8FAFC"
+        }
+      ],
+      "stockBySize": {
+        "S": 6,
+        "M": 12,
+        "L": 14,
+        "XL": 10,
+        "2XL": 6,
+        "3XL": 2
+      },
+      "allowCustomPrint": false,
+      "customPrintFee": 0,
+      "featured": true,
+      "active": true,
+      "tag": "Polo Ralph Lauren",
+      "mediaKey": "polo_rl_collection",
+      "description": "ฮู้ดดี้ผ้าฟลีซสัมผัสนุ่มพิเศษ 360gsm ให้ความอบอุ่นสบายสำหรับโซน Rooftop ยามค่ำคืนและทุกฤดูกาล",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-e5b293a9-b4fd-460b-b90c-e1535cd886f8",
+      "orderCode": "CL-100348",
+      "customerName": "สุดหล่อ",
+      "customerPhone": "0624104963",
+      "customerAddress": "บ้านปราสาท",
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "prod-cl-phoenix-13",
+          "sku": "CL-JSP-520",
+          "productName": "Phoenix Fire Team Jersey",
+          "silhouette": "jersey-esport",
+          "colorwayName": "Arctic White / Cyber Blue",
+          "primaryColor": "#F1F5F9",
+          "secondaryColor": "#0284C7",
+          "accentColor": "#0F172A",
+          "size": "M",
+          "quantity": 1,
+          "unitPrice": 390
+        }
+      ],
+      "subtotal": 390,
+      "shippingFee": 50,
+      "total": 440,
+      "status": "pending",
+      "trackingNumber": "",
+      "createdAt": "2026-12-21T03:07:41.338Z",
+      "updatedAt": "2026-12-21T03:07:41.338Z"
+    },
+    {
+      "id": "ord-seed-1001",
+      "orderCode": "CL-1001",
+      "customerName": "จิรเดช ชารีงาม",
+      "customerPhone": "089-245-5120",
+      "customerAddress": "128/24 ถ.ราชดำเนิน ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
+      "customerNote": "สกรีนด้านหลังตามแบบโปสเตอร์ ม.5/12",
+      "paymentMethod": "promptpay",
+      "items": [
+        {
+          "productId": "prod-cl-slash-01",
+          "sku": "CL-POLO-024",
+          "productName": "CROWNLINE Signature Slash Polo",
+          "silhouette": "polo-slash",
+          "colorwayName": "Obsidian Blaze Orange",
+          "primaryColor": "#141518",
+          "secondaryColor": "#F97316",
+          "accentColor": "#FFFFFF",
+          "size": "L",
+          "quantity": 2,
+          "unitPrice": 450,
+          "customPrint": {
+            "enabled": true,
+            "name": "JIRADECH",
+            "number": "No.24",
+            "subtitle": "M.5/12"
+          }
+        }
+      ],
+      "subtotal": 900,
+      "shippingFee": 50,
+      "total": 950,
+      "status": "producing",
+      "trackingNumber": "",
+      "createdAt": "2026-12-19T02:24:08.679Z",
+      "updatedAt": "2026-12-20T14:24:08.679Z"
+    },
+    {
+      "id": "ord-seed-1002",
+      "orderCode": "CL-1002",
+      "customerName": "ธนกฤต วงศ์สุวรรณ",
+      "customerPhone": "081-774-9023",
+      "customerAddress": "45/9 ซ.ลาดพร้าว 71 แขวงสะพานสอง เขตวังทองหลาง กรุงเทพฯ 10310",
+      "paymentMethod": "cod",
+      "items": [
+        {
+          "productId": "prod-cl-tee-05",
+          "sku": "CL-TEE-401",
+          "productName": "CROWNLINE Heavyweight Box Tee",
+          "silhouette": "tshirt-oversize",
+          "colorwayName": "Bone White / Jet Black",
+          "primaryColor": "#F2F0EC",
+          "secondaryColor": "#111215",
+          "accentColor": "#F97316",
+          "size": "XL",
+          "quantity": 2,
+          "unitPrice": 350
+        },
+        {
+          "productId": "prod-cl-classic-02",
+          "sku": "CL-POLO-102",
+          "productName": "CROWNLINE Heritage Ribbed Polo",
+          "silhouette": "polo-classic",
+          "colorwayName": "Onyx Black / Champagne",
+          "primaryColor": "#141518",
+          "secondaryColor": "#EAB308",
+          "accentColor": "#FFFFFF",
+          "size": "L",
+          "quantity": 1,
+          "unitPrice": 420
+        }
+      ],
+      "subtotal": 1120,
+      "shippingFee": 0,
+      "total": 1120,
+      "status": "shipped",
+      "trackingNumber": "TH0145892231A",
+      "createdAt": "2026-12-17T02:24:08.679Z",
+      "updatedAt": "2026-12-20T02:24:08.679Z"
+    }
+  ],
+  "settings": {
+    "brandName": "CROWNLINE",
+    "tagline": "มากกว่าเสื้อ คือสไตล์ที่เป็นคุณ",
+    "announcementText": "ส่งฟรีทั่วไทยเมื่อสั่งซื้อครบ ฿1,000 · รับสั่งทำเสื้อรุ่น เสื้อทีม และสกรีนชื่อ-เลขตามสั่ง",
+    "freeShippingThreshold": 1000,
+    "shippingFee": 50,
+    "promptPayId": "089-245-5120",
+    "contactLine": "@crownline.wear",
+    "contactPhone": "089-245-5120",
+    "publicUrl": "https://ais-dev-lp2vm6va5ngwom73pbm7vt-103590591808.asia-southeast1.run.app"
+  },
+  "promotions": [
+    {
+      "id": "promo-crown10",
+      "code": "CROWN10",
+      "title": "ลดทันที 10% สำหรับสั่งซื้อครบ ฿600",
+      "discountType": "percent",
+      "discountValue": 10,
+      "minSpend": 600,
+      "active": true,
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "updatedAt": "2026-12-21T02:24:08.679Z"
+    },
+    {
+      "id": "promo-welcome80",
+      "code": "NEW80",
+      "title": "ส่วนลดลูกค้าใหม่ ฿80",
+      "discountType": "fixed",
+      "discountValue": 80,
+      "minSpend": 500,
+      "active": true,
+      "createdAt": "2026-12-21T02:24:08.679Z",
+      "updatedAt": "2026-12-21T02:24:08.679Z"
+    }
+  ],
+  "barMenu": [
+    {
+      "id": "bar-ck-01",
+      "sku": "CK-001",
+      "name": "สโมค โอลด์ แฟชั่น",
+      "nameEn": "Crownline Smoked Old Fashioned",
+      "category": "ค็อกเทลซิกเนเจอร์",
+      "price": 340,
+      "costPrice": 120,
+      "volume": "120 ml",
+      "abv": "32%",
+      "description": "เบอร์เบินวิสกี้รมควันไม้โอ๊ค เสิร์ฟบนน้ำแข็งใสก้อนใหญ่ พร้อมกลิ่นเปลือกส้มและบิตเตอร์ส้ม",
+      "tastingNotes": "วานิลลา · คาราเมล · ควันไม้โอ๊ค",
+      "mediaKey": "cocktails",
+      "stockQty": 45,
+      "available": true,
+      "featured": true,
+      "tag": "ซิกเนเจอร์",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-ck-02",
+      "sku": "CK-002",
+      "name": "แอมเบอร์ วิสกี้ ซาวร์",
+      "nameEn": "Amber Velvet Whiskey Sour",
+      "category": "ค็อกเทลซิกเนเจอร์",
+      "price": 320,
+      "costPrice": 110,
+      "volume": "150 ml",
+      "abv": "24%",
+      "description": "วิสกี้บ่มเข้ม ผสมเลมอนสด น้ำเชื่อมน้ำผึ้งป่า และฟองนุ่มละเอียด หอมเปรี้ยวหวานลงตัว",
+      "tastingNotes": "ซิตรัส · น้ำผึ้งป่า · โอ๊คหวาน",
+      "mediaKey": "cocktails",
+      "stockQty": 50,
+      "available": true,
+      "featured": true,
+      "tag": "ขายดี",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-ck-03",
+      "sku": "CK-003",
+      "name": "โรสแมรี่ จิน ไฮบอล",
+      "nameEn": "Botanical Rosemary Gin Highball",
+      "category": "ค็อกเทลซิกเนเจอร์",
+      "price": 290,
+      "costPrice": 95,
+      "volume": "250 ml",
+      "abv": "14%",
+      "description": "คราฟต์จินหอมพฤกษา ชงกับโทนิคพรีเมียม กิ่งโรสแมรี่สด และมะนาวเขียว เย็นสดชื่นดื่มง่าย",
+      "tastingNotes": "สมุนไพรสด · ส้มยูซุ · ซ่าชื่นใจ",
+      "mediaKey": "cocktails",
+      "stockQty": 60,
+      "available": true,
+      "featured": true,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-ck-04",
+      "sku": "CK-004",
+      "name": "แบล็ค ทรัฟเฟิล เนโกรนี",
+      "nameEn": "Midnight Negroni Reserve",
+      "category": "ค็อกเทลซิกเนเจอร์",
+      "price": 360,
+      "costPrice": 135,
+      "volume": "110 ml",
+      "abv": "28%",
+      "description": "คลาสสิกอิตาเลียนสูตรเข้มข้น ผสมเวอร์มุทแดงบ่มพิเศษ คัมปารี และจิน เสิร์ฟเย็นจัด",
+      "tastingNotes": "ส้มขม · เครื่องเทศ · เข้มลึก",
+      "mediaKey": "cocktails",
+      "stockQty": 30,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wh-01",
+      "sku": "WH-101",
+      "name": "Macallan 12 Year Double Cask",
+      "nameEn": "Single Malt Scotch Whisky (Bottle)",
+      "category": "วิสกี้ & เหล้าขวด",
+      "price": 4900,
+      "costPrice": 3150,
+      "volume": "700 ml (รวมมิกเซอร์ 6)",
+      "abv": "40%",
+      "description": "ซิงเกิลมอลต์บ่มสองถังโอ๊คอเมริกันและยุโรป เสิร์ฟพร้อมน้ำแข็งคริสตัลและมิกเซอร์ 6 ขวด",
+      "tastingNotes": "น้ำผึ้ง · ผลไม้แห้ง · ทอฟฟี่",
+      "mediaKey": "whiskey",
+      "stockQty": 14,
+      "available": true,
+      "featured": true,
+      "tag": "โต๊ะ VIP แนะนำ",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wh-02",
+      "sku": "WH-102",
+      "name": "Glenfiddich 12 Year Old",
+      "nameEn": "Speyside Single Malt (Bottle)",
+      "category": "วิสกี้ & เหล้าขวด",
+      "price": 3800,
+      "costPrice": 2350,
+      "volume": "700 ml (รวมมิกเซอร์ 6)",
+      "abv": "40%",
+      "description": "ซิงเกิลมอลต์รสนุ่มละมุน กลิ่นลูกแพร์สุกและถังโอ๊ค ดื่มง่ายทั้งแบบออนเดอะร็อคและไฮบอล",
+      "tastingNotes": "ลูกแพร์ · มอลต์หวาน · โอ๊คอ่อน",
+      "mediaKey": "whiskey",
+      "stockQty": 18,
+      "available": true,
+      "featured": true,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wh-03",
+      "sku": "WH-103",
+      "name": "Johnnie Walker Gold Label Reserve",
+      "nameEn": "Blended Scotch Whisky (Bottle)",
+      "category": "วิสกี้ & เหล้าขวด",
+      "price": 2950,
+      "costPrice": 1780,
+      "volume": "700 ml (รวมมิกเซอร์ 5)",
+      "abv": "40%",
+      "description": "เบลนด์วิสกี้ยอดนิยมประจำค่ำคืน รสนุ่มหอมครีมมี่และน้ำผึ้ง เหมาะสำหรับเปิดโต๊ะกลุ่มเพื่อน",
+      "tastingNotes": "น้ำผึ้ง · วนิลา · ควันบางๆ",
+      "mediaKey": "whiskey",
+      "stockQty": 26,
+      "available": true,
+      "featured": true,
+      "tag": "ยอดนิยม",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wh-04",
+      "sku": "WH-104",
+      "name": "Hibiki Japanese Harmony",
+      "nameEn": "Japanese Blended Whisky (Bottle)",
+      "category": "วิสกี้ & เหล้าขวด",
+      "price": 6800,
+      "costPrice": 4600,
+      "volume": "700 ml (รวมน้ำแข็งใส)",
+      "abv": "43%",
+      "description": "วิสกี้ญี่ปุ่นระดับพรีเมียม ผสานมอลต์และเกรนหลายรุ่น กลิ่นดอกไม้ ไม้จันทน์ และน้ำผึ้ง",
+      "tastingNotes": "เปลือกส้มเชื่อม · ไม้โอ๊คมิซุนาระ · กลมกล่อม",
+      "mediaKey": "whiskey",
+      "stockQty": 6,
+      "available": true,
+      "featured": false,
+      "tag": "ลิมิเต็ด",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-br-01",
+      "sku": "BR-201",
+      "name": "Hazy IPA Tap Draft",
+      "nameEn": "Fresh Craft Hazy IPA (Pint)",
+      "category": "คราฟต์เบียร์",
+      "price": 240,
+      "costPrice": 95,
+      "volume": "500 ml",
+      "abv": "6.2%",
+      "description": "เบียร์สดคราฟต์สายฮอปส์กลิ่นมะม่วงสุก เสาวรส และส้ม ขมละมุนดื่มลื่น",
+      "tastingNotes": "ทรอปิคอล · ซิตรัส · เนื้อเนียน",
+      "mediaKey": "lounge_hero",
+      "stockQty": 80,
+      "available": true,
+      "featured": true,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-br-02",
+      "sku": "BR-202",
+      "name": "Amber Lager Draft",
+      "nameEn": "Crownline Amber Lager (Pint)",
+      "category": "คราฟต์เบียร์",
+      "price": 210,
+      "costPrice": 80,
+      "volume": "500 ml",
+      "abv": "5.0%",
+      "description": "ลาเกอร์สีอำพันกลิ่นคาราเมลมอลต์คั่วหอมกรุ่น ดื่มคู่กับของย่างและกับแกล้มเข้ากันดี",
+      "tastingNotes": "มอลต์คั่ว · ขนมปัง · สะอาด",
+      "mediaKey": "lounge_hero",
+      "stockQty": 95,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-br-03",
+      "sku": "BR-203",
+      "name": "Yuzu Wheat Craft Beer",
+      "nameEn": "Japanese Yuzu Witbier (Bottle)",
+      "category": "คราฟต์เบียร์",
+      "price": 220,
+      "costPrice": 88,
+      "volume": "330 ml",
+      "abv": "4.7%",
+      "description": "วีทเบียร์หอมเปลือกส้มยูซุแท้จากญี่ปุ่น นุ่มเบา ซ่าสดชื่น ดื่มง่ายทุกเพศทุกวัย",
+      "tastingNotes": "ส้มยูซุ · ดอกไม้ · สดชื่น",
+      "mediaKey": "lounge_hero",
+      "stockQty": 64,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wn-01",
+      "sku": "WN-301",
+      "name": "Cabernet Sauvignon Reserve",
+      "nameEn": "Napa Valley Red Wine (Bottle)",
+      "category": "ไวน์ & สปาร์กลิง",
+      "price": 2400,
+      "costPrice": 1280,
+      "volume": "750 ml",
+      "abv": "13.5%",
+      "description": "ไวน์แดงบอดี้กลางค่อนเต็ม กลิ่นแบล็กเบอร์รี่ ช็อกโกแลตดำ และไม้โอ๊ค จิบคู่เนื้อวากิวเข้ากันมาก",
+      "tastingNotes": "เบอร์รี่ดำ · โกโก้ · นุ่มละมุน",
+      "mediaKey": "whiskey",
+      "stockQty": 16,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-wn-02",
+      "sku": "WN-302",
+      "name": "Prosecco Brut Champagne Flute",
+      "nameEn": "Italian Sparkling Prosecco (Bottle)",
+      "category": "ไวน์ & สปาร์กลิง",
+      "price": 1850,
+      "costPrice": 950,
+      "volume": "750 ml",
+      "abv": "11%",
+      "description": "สปาร์กลิงไวน์ฟองละเอียดสีทองอ่อน หอมแอปเปิลเขียวและพีชขาว เหมาะสำหรับงานฉลองและวันเกิด",
+      "tastingNotes": "แอปเปิลเขียว · ลูกพีช · ฟองนุ่ม",
+      "mediaKey": "whiskey",
+      "stockQty": 22,
+      "available": true,
+      "featured": true,
+      "tag": "ฉลองโอกาสพิเศษ",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-mk-01",
+      "sku": "MK-401",
+      "name": "ยูซุ สปาร์กลิง โรเซ่ (0%)",
+      "nameEn": "Yuzu Rosemary Sparkler (Zero ABV)",
+      "category": "ม็อกเทล & มิกเซอร์",
+      "price": 160,
+      "costPrice": 45,
+      "volume": "300 ml",
+      "abv": "0%",
+      "description": "เครื่องดื่มไร้แอลกอฮอล์หอมส้มยูซุแท้ ผสมโซดาฟองละเอียดและโรสแมรี่สด สดชื่นสุดๆ",
+      "tastingNotes": "ยูซุ · สมุนไพร · เปรี้ยวซ่า",
+      "mediaKey": "cocktails",
+      "stockQty": 100,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-mk-02",
+      "sku": "MK-402",
+      "name": "ลิ้นจี่ เบอร์รี่ ฟิซ (0%)",
+      "nameEn": "Lychee Berry Fizz (Zero ABV)",
+      "category": "ม็อกเทล & มิกเซอร์",
+      "price": 150,
+      "costPrice": 42,
+      "volume": "300 ml",
+      "abv": "0%",
+      "description": "ม็อกเทลสีทับทิมหอมหวานลิ้นจี่ตัดเปรี้ยวเบอร์รี่รวม เสิร์ฟเย็นจัดบนน้ำแข็งก้อนใส",
+      "tastingNotes": "ลิ้นจี่ · ราสเบอร์รี่ · หวานกำลังดี",
+      "mediaKey": "cocktails",
+      "stockQty": 90,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-mk-03",
+      "sku": "MK-403",
+      "name": "ชุดมิกเซอร์พรีเมียม 6 ขวด + น้ำแข็งถัง",
+      "nameEn": "Premium Mixer Set (Soda / Tonic / Coke)",
+      "category": "ม็อกเทล & มิกเซอร์",
+      "price": 290,
+      "costPrice": 95,
+      "volume": "เซ็ต 6 ขวด",
+      "abv": "0%",
+      "description": "เลือกผสมโซดา โทนิค โคล่า หรือน้ำเปล่าได้ตามต้องการ พร้อมน้ำแข็งก้อนใหญ่ 1 ถัง",
+      "mediaKey": "whiskey",
+      "stockQty": 120,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-fd-01",
+      "sku": "FD-501",
+      "name": "ชุดทาปาสพรีเมียมประจำเลานจ์",
+      "nameEn": "Crownline Signature Tapas Platter",
+      "category": "อาหารและกับแกล้ม",
+      "price": 690,
+      "costPrice": 280,
+      "volume": "สำหรับ 3-4 ท่าน",
+      "description": "เซ็ตรวมเนื้อวากิวเสียบไม้ย่างซอสงา ทรัฟเฟิลฟรายส์ มินิสไลเดอร์บริยอช และปีกไก่ทอดสไปซี่",
+      "mediaKey": "bar_food",
+      "stockQty": 35,
+      "available": true,
+      "featured": true,
+      "tag": "แนะนำคู่เครื่องดื่ม",
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-fd-02",
+      "sku": "FD-502",
+      "name": "ทรัฟเฟิล พาร์เมซาน ฟรายส์",
+      "nameEn": "Truffle Parmesan Fries",
+      "category": "อาหารและกับแกล้ม",
+      "price": 240,
+      "costPrice": 80,
+      "volume": "250 กรัม",
+      "description": "มันฝรั่งทอดกรอบคลุกน้ำมันเห็ดทรัฟเฟิลแท้และชีสพาร์เมซาน เสิร์ฟพร้อมดิปปิ้งทรัฟเฟิลมาโย",
+      "mediaKey": "bar_food",
+      "stockQty": 60,
+      "available": true,
+      "featured": true,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-fd-03",
+      "sku": "FD-503",
+      "name": "เนื้อวากิวเสียบไม้ย่างเตาถ่าน",
+      "nameEn": "Charred Wagyu Skewers",
+      "category": "อาหารและกับแกล้ม",
+      "price": 390,
+      "costPrice": 175,
+      "volume": "4 ไม้",
+      "description": "เนื้อวากิวนุ่มชุ่มฉ่ำย่างไฟหอมกรุ่น ราดซอสทาเระงาคั่ว เสิร์ฟคู่ต้นหอมญี่ปุ่นซอย",
+      "mediaKey": "bar_food",
+      "stockQty": 40,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    },
+    {
+      "id": "bar-fd-04",
+      "sku": "FD-504",
+      "name": "ปีกไก่ทอดสไปซี่เกรซ",
+      "nameEn": "Crispy Spiced Lounge Wings",
+      "category": "อาหารและกับแกล้ม",
+      "price": 260,
+      "costPrice": 95,
+      "volume": "8 ชิ้น",
+      "description": "ปีกไก่ทอดกรอบนอกนุ่มใน เคลือบซอสพริกหวานเผ็ดกำลังดี เสิร์ฟคู่มะนาวและซอสรองรับรสจัด",
+      "mediaKey": "bar_food",
+      "stockQty": 55,
+      "available": true,
+      "featured": false,
+      "createdAt": "2026-12-21T03:12:30.001Z"
+    }
+  ],
+  "tables": [
+    {
+      "id": "tbl-vip-01",
+      "code": "VIP-01",
+      "name": "บูธโซฟาหนัง VIP ทองคำ",
+      "zone": "VIP Lounge",
+      "capacity": 8,
+      "minSpend": 6000,
+      "bookingFee": 500,
+      "status": "available",
+      "features": [
+        "โซฟาหนังแท้",
+        "พนักงานดูแลส่วนตัว",
+        "เสิร์ฟถังน้ำแข็งคริสตัล"
+      ],
+      "description": "โซนส่วนตัวหรูหรา มุมมองเห็นบาร์กลางและเวทีดนตรีชัด"
+    },
+    {
+      "id": "tbl-vip-02",
+      "code": "VIP-02",
+      "name": "ห้องรับรองพิเศษ Royal Room",
+      "zone": "VIP Lounge",
+      "capacity": 12,
+      "minSpend": 10000,
+      "bookingFee": 1000,
+      "status": "reserved",
+      "features": [
+        "ห้องกั้นเสียง",
+        "ระบบเครื่องเสียงส่วนตัว",
+        "เหมาะสำหรับปาร์ตี้"
+      ],
+      "description": "ห้อง VIP ส่วนตัวสำหรับฉลองวันเกิด ปาร์ตี้บริษัท หรือกลุ่มใหญ่"
+    },
+    {
+      "id": "tbl-rt-01",
+      "code": "RT-01",
+      "name": "โต๊ะรูฟท็อปวิวเมือง A",
+      "zone": "Rooftop",
+      "capacity": 4,
+      "minSpend": 2500,
+      "bookingFee": 300,
+      "status": "available",
+      "features": [
+        "รับลมธรรมชาติ",
+        "วิวมุมสูง",
+        "แสงไฟอบอุ่น"
+      ],
+      "description": "โต๊ะระเบียงดาดฟ้ามองเห็นแสงไฟเมืองยามค่ำคืน"
+    },
+    {
+      "id": "tbl-rt-02",
+      "code": "RT-02",
+      "name": "โต๊ะรูฟท็อปวิวเมือง B",
+      "zone": "Rooftop",
+      "capacity": 4,
+      "minSpend": 2500,
+      "bookingFee": 300,
+      "status": "available",
+      "features": [
+        "รับลมธรรมชาติ",
+        "วิวมุมสูง",
+        "ใกล้บาร์เครื่องดื่ม"
+      ],
+      "description": "โต๊ะมุมโรแมนติกสำหรับดินเนอร์หรือสังสรรค์ 2-4 ท่าน"
+    },
+    {
+      "id": "tbl-rt-03",
+      "code": "RT-03",
+      "name": "โซฟารูฟท็อปกรุ๊ปใหญ่",
+      "zone": "Rooftop",
+      "capacity": 6,
+      "minSpend": 4000,
+      "bookingFee": 400,
+      "status": "available",
+      "features": [
+        "โซฟากลางแจ้ง",
+        "วิวพาโนรามา",
+        "โคมไฟทองเหลือง"
+      ],
+      "description": "โซฟาดาดฟ้ากว้างขวาง เหมาะสำหรับแก๊งเพื่อน 5-6 ท่าน"
+    },
+    {
+      "id": "tbl-as-01",
+      "code": "AS-01",
+      "name": "โต๊ะหน้าเวทีอะคูสติก 1",
+      "zone": "Acoustic Stage",
+      "capacity": 4,
+      "minSpend": 2000,
+      "bookingFee": 200,
+      "status": "available",
+      "features": [
+        "ใกล้ดนตรีสด",
+        "เสียงคมชัด",
+        "สั่งอาหารสะดวก"
+      ],
+      "description": "สัมผัสบรรยากาศดนตรีสดแจ๊สและอะคูสติกอย่างใกล้ชิด"
+    },
+    {
+      "id": "tbl-as-02",
+      "code": "AS-02",
+      "name": "โต๊ะหน้าเวทีอะคูสติก 2",
+      "zone": "Acoustic Stage",
+      "capacity": 6,
+      "minSpend": 3000,
+      "bookingFee": 300,
+      "status": "available",
+      "features": [
+        "มุมกว้างเห็นเวที",
+        "เหมาะกับกลุ่มเพื่อน",
+        "โต๊ะไม้โอ๊ค"
+      ],
+      "description": "รองรับกลุ่มเพื่อนที่ชอบฟังเพลงสดและดื่มค็อกเทลยาวๆ"
+    },
+    {
+      "id": "tbl-cb-01",
+      "code": "CB-01",
+      "name": "ที่นั่งเคาน์เตอร์บาร์ (ซ้าย)",
+      "zone": "Counter Bar",
+      "capacity": 2,
+      "minSpend": 800,
+      "bookingFee": 0,
+      "status": "available",
+      "features": [
+        "ชมบาร์เทนเดอร์ชงสด",
+        "ไฟแบ็กไลท์อบอุ่น",
+        "ไม่ต้องมีค่าจอง"
+      ],
+      "description": "เหมาะสำหรับมาเดี่ยวหรือมาคู่ คุยกับบาร์เทนเดอร์ได้อย่างเป็นกันเอง"
+    },
+    {
+      "id": "tbl-cb-02",
+      "code": "CB-02",
+      "name": "ที่นั่งเคาน์เตอร์บาร์ (กลาง)",
+      "zone": "Counter Bar",
+      "capacity": 2,
+      "minSpend": 800,
+      "bookingFee": 0,
+      "status": "occupied",
+      "features": [
+        "ชมบาร์เทนเดอร์ชงสด",
+        "ใกล้ชั้นวางวิสกี้",
+        "ไม่ต้องมีค่าจอง"
+      ],
+      "description": "ตำแหน่งกลางบาร์ทองเหลือง สวยที่สุดสำหรับถ่ายรูปค็อกเทล"
+    },
+    {
+      "id": "tbl-cb-03",
+      "code": "CB-03",
+      "name": "ที่นั่งเคาน์เตอร์บาร์ (ขวา)",
+      "zone": "Counter Bar",
+      "capacity": 2,
+      "minSpend": 800,
+      "bookingFee": 0,
+      "status": "available",
+      "features": [
+        "มุมเงียบสงบ",
+        "เหมาะสำหรับจิบวิสกี้",
+        "ไม่ต้องมีค่าจอง"
+      ],
+      "description": "มุมสงบข้างเคาน์เตอร์บาร์ เหมาะกับการพักผ่อนหลังเลิกงาน"
+    },
+    {
+      "id": "tbl-gd-01",
+      "code": "GD-01",
+      "name": "โต๊ะสวนด้านนอก 1",
+      "zone": "Outdoor Garden",
+      "capacity": 4,
+      "minSpend": 1500,
+      "bookingFee": 0,
+      "status": "available",
+      "features": [
+        "บรรยากาศโปร่งสบาย",
+        "แสงไฟสวนอบอุ่น",
+        "นั่งคุยได้สบาย"
+      ],
+      "description": "โซนสวนเปิดโล่ง ลมพัดเย็นสบาย เหมาะกับการพบปะพูดคุย"
+    },
+    {
+      "id": "tbl-gd-02",
+      "code": "GD-02",
+      "name": "โต๊ะสวนด้านนอก 2",
+      "zone": "Outdoor Garden",
+      "capacity": 6,
+      "minSpend": 2200,
+      "bookingFee": 200,
+      "status": "available",
+      "features": [
+        "โต๊ะยาวรองรับ 6 คน",
+        "ใกล้โซนถ่ายรูป",
+        "ไฟประดับสีทอง"
+      ],
+      "description": "เหมาะสำหรับปาร์ตี้กลุ่มเล็กในบรรยากาศเป็นกันเอง"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "rsv-seed-01",
+      "reservationCode": "RSV-2041",
+      "customerName": "นภัสสร กิตติวัฒน์",
+      "customerPhone": "086-412-9981",
+      "customerContact": "@napatsorn.k",
+      "guestCount": 8,
+      "date": "2026-12-21",
+      "timeSlot": "20:30 - 23:00",
+      "tableId": "tbl-vip-02",
+      "tableCode": "VIP-02",
+      "tableZone": "VIP Lounge",
+      "preOrderItems": [
+        {
+          "menuItemId": "bar-wh-01",
+          "name": "Macallan 12 Year Double Cask",
+          "price": 4900,
+          "quantity": 1
+        },
+        {
+          "menuItemId": "bar-fd-01",
+          "name": "ชุดทาปาสพรีเมียมประจำเลานจ์",
+          "price": 690,
+          "quantity": 1
+        }
+      ],
+      "totalPreOrder": 5590,
+      "occasion": "ฉลองวันเกิด",
+      "note": "ขอเตรียมเค้กวางไว้ก่อนเวลา 21:00 น. และเตรียมแก้วไวน์เพิ่ม",
+      "status": "confirmed",
+      "createdAt": "2026-12-21T03:12:30.002Z",
+      "updatedAt": "2026-12-21T03:12:30.002Z"
+    },
+    {
+      "id": "rsv-seed-02",
+      "reservationCode": "RSV-2042",
+      "customerName": "พีรพัฒน์ อัครเดช",
+      "customerPhone": "092-338-7412",
+      "guestCount": 4,
+      "date": "2026-12-21",
+      "timeSlot": "19:30 - 21:30",
+      "tableId": "tbl-rt-01",
+      "tableCode": "RT-01",
+      "tableZone": "Rooftop",
+      "preOrderItems": [
+        {
+          "menuItemId": "bar-ck-01",
+          "name": "สโมค โอลด์ แฟชั่น",
+          "price": 340,
+          "quantity": 2
+        }
+      ],
+      "totalPreOrder": 680,
+      "occasion": "สังสรรค์กับเพื่อน",
+      "status": "seated",
+      "createdAt": "2026-12-21T03:12:30.002Z",
+      "updatedAt": "2026-12-21T03:12:30.002Z"
+    },
+    {
+      "id": "rsv-seed-03",
+      "reservationCode": "RSV-2043",
+      "customerName": "กัญญาณัฐ วงศ์เจริญ",
+      "customerPhone": "084-905-6632",
+      "customerContact": "0849056632",
+      "guestCount": 6,
+      "date": "2026-12-22",
+      "timeSlot": "20:30 - 23:00",
+      "tableId": "tbl-as-02",
+      "tableCode": "AS-02",
+      "tableZone": "Acoustic Stage",
+      "occasion": "นัดเลี้ยงทีมงาน",
+      "note": "ต้องการโต๊ะใกล้เวทีวงดนตรีสด",
+      "status": "pending",
+      "createdAt": "2026-12-21T03:12:30.002Z",
+      "updatedAt": "2026-12-21T03:12:30.002Z"
+    },
+    {
+      "id": "rsv-seed-04",
+      "reservationCode": "RSV-2044",
+      "customerName": "ชยพล รัตนโชติ",
+      "customerPhone": "089-771-2540",
+      "guestCount": 2,
+      "date": "2026-12-22",
+      "timeSlot": "21:30 - 00:00",
+      "tableId": "tbl-cb-01",
+      "tableCode": "CB-01",
+      "tableZone": "Counter Bar",
+      "occasion": "เดท / นั่งชิล",
+      "status": "confirmed",
+      "createdAt": "2026-12-21T03:12:30.002Z",
+      "updatedAt": "2026-12-21T03:12:30.002Z"
+    }
+  ]
+}

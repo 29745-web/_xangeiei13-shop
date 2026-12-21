@@ -5,17 +5,30 @@ import path from 'path';
 import crypto from 'crypto';
 import { createServer as createViteServer } from 'vite';
 import type {
+  BarCategory,
+  BarMenuItem,
+  LoungeTable,
   Order,
   OrderItem,
   OrderStatus,
   PaymentMethod,
+  PreOrderItem,
   ProductCategory,
   PromoCode,
+  ReservationStatus,
   ShirtProduct,
   ShirtSilhouette,
   ShirtSize,
   StoreSettings,
+  TableReservation,
+  TableStatus,
 } from './src/types.ts';
+import {
+  getDefaultBarMenu,
+  getDefaultLoungeTables,
+  getDefaultReservations,
+  getPoloRalphLaurenProducts,
+} from './serverLoungeData.ts';
 import {
   buildStandaloneHtml,
   collectGithubRepoZip,
@@ -38,6 +51,9 @@ interface StoreData {
   orders: Order[];
   settings: StoreSettings;
   promotions?: PromoCode[];
+  barMenu?: BarMenuItem[];
+  tables?: LoungeTable[];
+  reservations?: TableReservation[];
 }
 
 interface AdminRecord {
@@ -71,6 +87,28 @@ const VALID_STATUSES: OrderStatus[] = [
   'cancelled',
 ];
 const VALID_PAYMENT_METHODS: PaymentMethod[] = ['promptpay', 'cod', 'transfer'];
+const VALID_BAR_CATEGORIES: BarCategory[] = [
+  'ค็อกเทลซิกเนเจอร์',
+  'วิสกี้ & เหล้าขวด',
+  'คราฟต์เบียร์',
+  'ไวน์ & สปาร์กลิง',
+  'ม็อกเทล & มิกเซอร์',
+  'อาหารและกับแกล้ม',
+];
+const VALID_TABLE_STATUSES: TableStatus[] = ['available', 'reserved', 'occupied', 'maintenance'];
+const VALID_RESERVATION_STATUSES: ReservationStatus[] = [
+  'pending',
+  'confirmed',
+  'seated',
+  'completed',
+  'cancelled',
+];
+const VALID_MEDIA_KEYS: BarMenuItem['mediaKey'][] = [
+  'cocktails',
+  'whiskey',
+  'bar_food',
+  'lounge_hero',
+];
 
 function ensureDataDir(): void {
   if (!fs.existsSync(DATA_DIR)) {
@@ -771,7 +809,25 @@ function getDefaultStoreData(): StoreData {
     },
   ];
 
-  return { products, orders, settings, promotions };
+  const poloProducts = getPoloRalphLaurenProducts(now);
+  const allProducts = [
+    ...products.map((p) => ({
+      ...p,
+      brand: p.brand ?? 'CROWNLINE',
+      mediaKey: p.mediaKey ?? 'crownline_lookbook',
+    })),
+    ...poloProducts,
+  ];
+
+  return {
+    products: allProducts,
+    orders,
+    settings,
+    promotions,
+    barMenu: getDefaultBarMenu(now),
+    tables: getDefaultLoungeTables(),
+    reservations: getDefaultReservations(),
+  };
 }
 
 function readStore(): StoreData {
@@ -784,13 +840,56 @@ function readStore(): StoreData {
   const raw = fs.readFileSync(STORE_FILE, 'utf-8');
   const parsed = JSON.parse(raw) as StoreData;
   const defaults = getDefaultStoreData();
-  const existingIds = new Set((parsed.products ?? []).map((p) => p.id));
+  let dirty = false;
+
+  const existingProducts = parsed.products ?? [];
+  const existingIds = new Set(existingProducts.map((p) => p.id));
   const missingProducts = defaults.products.filter((p) => !existingIds.has(p.id));
   if (missingProducts.length > 0) {
-    parsed.products = [...(parsed.products ?? []), ...missingProducts];
-    if (!parsed.promotions || parsed.promotions.length === 0) {
-      parsed.promotions = defaults.promotions;
+    parsed.products = [...existingProducts, ...missingProducts];
+    dirty = true;
+  }
+
+  // Ensure older saved shirts receive default brand & generated lookbook mediaKey
+  parsed.products = (parsed.products ?? []).map((p) => {
+    const isPrl = p.id.startsWith('prod-prl-') || p.brand === 'Polo Ralph Lauren';
+    const nextBrand = p.brand ?? (isPrl ? 'Polo Ralph Lauren' : 'CROWNLINE');
+    const nextMediaKey = p.mediaKey ?? (isPrl ? 'polo_rl_collection' : 'crownline_lookbook');
+    if (p.brand !== nextBrand || p.mediaKey !== nextMediaKey) {
+      dirty = true;
+      return { ...p, brand: nextBrand, mediaKey: nextMediaKey };
     }
+    return p;
+  });
+
+  if (!parsed.promotions || parsed.promotions.length === 0) {
+    parsed.promotions = defaults.promotions;
+    dirty = true;
+  }
+
+  if (!Array.isArray(parsed.barMenu) || parsed.barMenu.length === 0) {
+    parsed.barMenu = defaults.barMenu;
+    dirty = true;
+  } else {
+    const existingBarIds = new Set(parsed.barMenu.map((b) => b.id));
+    const missingBar = (defaults.barMenu ?? []).filter((b) => !existingBarIds.has(b.id));
+    if (missingBar.length > 0) {
+      parsed.barMenu = [...parsed.barMenu, ...missingBar];
+      dirty = true;
+    }
+  }
+
+  if (!Array.isArray(parsed.tables) || parsed.tables.length === 0) {
+    parsed.tables = defaults.tables;
+    dirty = true;
+  }
+
+  if (!Array.isArray(parsed.reservations)) {
+    parsed.reservations = defaults.reservations;
+    dirty = true;
+  }
+
+  if (dirty) {
     writeStore(parsed);
   }
   return parsed;
@@ -1130,6 +1229,169 @@ async function startServer() {
     });
   });
 
+  // --- Public Bar / Lounge & Table Reservation API ---
+  app.get('/api/lounge', (_req, res) => {
+    const store = readStore();
+    const barMenu = (store.barMenu ?? []).filter((item) => item.available);
+    const tables = store.tables ?? [];
+    const bookedSlots = (store.reservations ?? [])
+      .filter((r) => r.status !== 'cancelled' && r.status !== 'completed')
+      .map((r) => ({
+        tableId: r.tableId,
+        date: r.date,
+        timeSlot: r.timeSlot,
+        status: r.status,
+      }));
+    res.json({ barMenu, tables, bookedSlots });
+  });
+
+  app.post('/api/reservations', (req, res) => {
+    const body = req.body as Record<string, unknown>;
+    const customerName = cleanString(body.customerName, 120);
+    const customerPhone = cleanString(body.customerPhone, 32);
+    const customerContact = cleanString(body.customerContact, 80) || undefined;
+    const date = cleanString(body.date, 20);
+    const timeSlot = cleanString(body.timeSlot, 40);
+    const tableId = cleanString(body.tableId, 60);
+    const guestCount = Number(body.guestCount);
+    const occasion = cleanString(body.occasion, 80) || undefined;
+    const note = cleanString(body.note, 300) || undefined;
+
+    if (!customerName || customerName.length < 2) {
+      res.status(400).json({ error: 'กรุณากรอกชื่อผู้จอง' });
+      return;
+    }
+    if (!customerPhone || customerPhone.replace(/[^0-9]/g, '').length < 8) {
+      res.status(400).json({ error: 'กรุณากรอกเบอร์โทรศัพท์ที่ติดต่อได้' });
+      return;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      res.status(400).json({ error: 'กรุณาเลือกวันที่จองให้ถูกต้อง' });
+      return;
+    }
+    if (!timeSlot) {
+      res.status(400).json({ error: 'กรุณาเลือกช่วงเวลา' });
+      return;
+    }
+    if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 30) {
+      res.status(400).json({ error: 'จำนวนผู้ร่วมโต๊ะไม่ถูกต้อง' });
+      return;
+    }
+
+    const store = readStore();
+    const tables = store.tables ?? [];
+    const table = tables.find((t) => t.id === tableId);
+    if (!table) {
+      res.status(404).json({ error: 'ไม่พบโต๊ะที่เลือก' });
+      return;
+    }
+    if (table.status === 'maintenance') {
+      res.status(409).json({ error: `โต๊ะ ${table.code} ปิดปรับปรุงชั่วคราว กรุณาเลือกโต๊ะอื่น` });
+      return;
+    }
+    if (guestCount > table.capacity + 2) {
+      res.status(400).json({
+        error: `โต๊ะ ${table.code} รองรับสูงสุดประมาณ ${table.capacity} ท่าน กรุณาเลือกโต๊ะใหญ่ขึ้น`,
+      });
+      return;
+    }
+
+    const reservations = store.reservations ?? [];
+    const conflict = reservations.find(
+      (r) =>
+        r.tableId === table.id &&
+        r.date === date &&
+        r.timeSlot === timeSlot &&
+        r.status !== 'cancelled' &&
+        r.status !== 'completed'
+    );
+    if (conflict) {
+      res.status(409).json({
+        error: `โต๊ะ ${table.code} ถูกจองแล้วในช่วงเวลา ${timeSlot} วันที่ ${date} กรุณาเลือกโต๊ะหรือรอบเวลาอื่น`,
+      });
+      return;
+    }
+
+    const rawPreOrder = Array.isArray(body.preOrderItems) ? body.preOrderItems : [];
+    const preOrderItems: PreOrderItem[] = [];
+    let totalPreOrder = 0;
+    const barMenu = store.barMenu ?? [];
+    for (const raw of rawPreOrder.slice(0, 25)) {
+      if (!raw || typeof raw !== 'object') continue;
+      const entry = raw as Record<string, unknown>;
+      const menuItemId = cleanString(entry.menuItemId, 80);
+      const qty = Number(entry.quantity);
+      if (!Number.isInteger(qty) || qty < 1 || qty > 50) continue;
+      const item = barMenu.find((m) => m.id === menuItemId && m.available);
+      if (!item) continue;
+      preOrderItems.push({
+        menuItemId: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: qty,
+      });
+      totalPreOrder += item.price * qty;
+    }
+
+    const reservationCode = `RSV-${crypto.randomInt(3000, 9999)}`;
+    const now = new Date().toISOString();
+    const reservation: TableReservation = {
+      id: `rsv-${crypto.randomUUID()}`,
+      reservationCode,
+      customerName,
+      customerPhone,
+      customerContact,
+      guestCount,
+      date,
+      timeSlot,
+      tableId: table.id,
+      tableCode: table.code,
+      tableZone: table.zone,
+      preOrderItems: preOrderItems.length > 0 ? preOrderItems : undefined,
+      totalPreOrder: totalPreOrder > 0 ? totalPreOrder : undefined,
+      occasion,
+      note,
+      status: 'pending',
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    store.reservations = [reservation, ...reservations];
+    writeStore(store);
+
+    res.status(201).json({ reservation });
+  });
+
+  app.get('/api/reservations/track/:code', (req, res) => {
+    const rawQuery = cleanString(req.params.code, 40);
+    const code = rawQuery.toUpperCase();
+    const digits = rawQuery.replace(/[^0-9]/g, '');
+
+    if (!code) {
+      res.status(400).json({ error: 'กรุณาระบุรหัสการจอง หรือเบอร์โทรศัพท์' });
+      return;
+    }
+
+    const store = readStore();
+    const matched = (store.reservations ?? []).filter((r) => {
+      if (r.reservationCode.toUpperCase() === code) return true;
+      if (digits.length >= 8) {
+        return r.customerPhone.replace(/[^0-9]/g, '') === digits;
+      }
+      return false;
+    });
+
+    if (matched.length === 0) {
+      res.status(404).json({ error: `ไม่พบรายการจองโต๊ะที่ตรงกับ "${rawQuery}"` });
+      return;
+    }
+
+    res.json({
+      reservation: matched[0],
+      reservations: matched,
+    });
+  });
+
   // --- Website Export Endpoints (สำหรับดาวน์โหลดไฟล์เว็บส่งงาน / อัปโหลดขึ้น GitHub) ---
   app.get('/api/export/github-index', (_req, res) => {
     const store = readStore();
@@ -1330,6 +1592,7 @@ async function startServer() {
     const product: ShirtProduct = {
       id: `prod-${crypto.randomUUID()}`,
       sku,
+      brand: cleanString(body.brand, 60) || 'CROWNLINE',
       name,
       subtitle,
       category,
@@ -1347,6 +1610,11 @@ async function startServer() {
       featured,
       active,
       tag,
+      mediaKey:
+        cleanString(body.mediaKey, 60) ||
+        (cleanString(body.brand, 60) === 'Polo Ralph Lauren'
+          ? 'polo_rl_collection'
+          : 'crownline_lookbook'),
       description,
       createdAt: new Date().toISOString(),
     };
@@ -1410,6 +1678,7 @@ async function startServer() {
     const updated: ShirtProduct = {
       ...existing,
       sku,
+      brand: body.brand !== undefined ? cleanString(body.brand, 60) || existing.brand : existing.brand,
       name,
       subtitle,
       category,
@@ -1435,6 +1704,10 @@ async function startServer() {
       featured: body.featured !== undefined ? Boolean(body.featured) : existing.featured,
       active: body.active !== undefined ? Boolean(body.active) : existing.active,
       tag: body.tag !== undefined ? cleanString(body.tag, 40) || undefined : existing.tag,
+      mediaKey:
+        body.mediaKey !== undefined
+          ? cleanString(body.mediaKey, 60) || existing.mediaKey
+          : existing.mediaKey,
       description:
         body.description !== undefined
           ? cleanString(body.description, 1000)
@@ -1523,6 +1796,220 @@ async function startServer() {
 
     writeStore(store);
     res.json({ settings: store.settings });
+  });
+
+  // --- Protected Admin Lounge / Bar Menu / Table & Reservation Endpoints ---
+  app.get('/api/admin/lounge', requireAdmin, (_req, res) => {
+    const store = readStore();
+    res.json({
+      barMenu: store.barMenu ?? [],
+      tables: store.tables ?? [],
+      reservations: store.reservations ?? [],
+    });
+  });
+
+  app.post('/api/admin/bar-menu', requireAdmin, (req, res) => {
+    const body = req.body as Record<string, unknown>;
+    const name = cleanString(body.name, 120);
+    const nameEn = cleanString(body.nameEn, 120) || name;
+    const category = body.category as BarCategory;
+    const price = Number(body.price);
+    const costPrice = body.costPrice !== undefined && body.costPrice !== '' ? Number(body.costPrice) : undefined;
+    const volume = cleanString(body.volume, 60) || '1 แก้ว';
+    const abv = cleanString(body.abv, 20) || undefined;
+    const sku = cleanString(body.sku, 32) || `BAR-${crypto.randomInt(100, 999)}`;
+    const mediaKeyRaw = cleanString(body.mediaKey, 40) as BarMenuItem['mediaKey'];
+    const mediaKey: BarMenuItem['mediaKey'] = VALID_MEDIA_KEYS.includes(mediaKeyRaw)
+      ? mediaKeyRaw
+      : category === 'อาหารและกับแกล้ม'
+        ? 'bar_food'
+        : category === 'วิสกี้ & เหล้าขวด' || category === 'ไวน์ & สปาร์กลิง'
+          ? 'whiskey'
+          : 'cocktails';
+    const stockQty = Math.max(0, Math.min(9999, Math.floor(Number(body.stockQty ?? 30) || 0)));
+
+    if (!name || !VALID_BAR_CATEGORIES.includes(category)) {
+      res.status(400).json({ error: 'กรุณากรอกชื่อเมนูและเลือกหมวดหมู่ให้ถูกต้อง' });
+      return;
+    }
+    if (!Number.isFinite(price) || price < 1 || price > 250000) {
+      res.status(400).json({ error: 'ราคาเมนูไม่ถูกต้อง' });
+      return;
+    }
+
+    const item: BarMenuItem = {
+      id: `bar-${crypto.randomUUID()}`,
+      sku,
+      name,
+      nameEn,
+      category,
+      price: Math.round(price),
+      costPrice:
+        costPrice !== undefined && Number.isFinite(costPrice) && costPrice >= 0
+          ? Math.round(costPrice)
+          : undefined,
+      volume,
+      abv,
+      description: cleanString(body.description, 600),
+      tastingNotes: cleanString(body.tastingNotes, 140) || undefined,
+      mediaKey,
+      stockQty,
+      available: body.available !== undefined ? Boolean(body.available) : true,
+      featured: Boolean(body.featured),
+      tag: cleanString(body.tag, 40) || undefined,
+      createdAt: new Date().toISOString(),
+    };
+
+    const store = readStore();
+    store.barMenu = [item, ...(store.barMenu ?? [])];
+    writeStore(store);
+
+    res.status(201).json({ item });
+  });
+
+  app.put('/api/admin/bar-menu/:id', requireAdmin, (req, res) => {
+    const id = cleanString(req.params.id, 80);
+    const store = readStore();
+    const list = store.barMenu ?? [];
+    const idx = list.findIndex((b) => b.id === id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'ไม่พบเมนูนี้ในระบบ' });
+      return;
+    }
+    const existing = list[idx];
+    const body = req.body as Record<string, unknown>;
+    const nextMedia = cleanString(body.mediaKey, 40) as BarMenuItem['mediaKey'];
+
+    const updated: BarMenuItem = {
+      ...existing,
+      sku: cleanString(body.sku, 32) || existing.sku,
+      name: cleanString(body.name, 120) || existing.name,
+      nameEn: cleanString(body.nameEn, 120) || existing.nameEn,
+      category: VALID_BAR_CATEGORIES.includes(body.category as BarCategory)
+        ? (body.category as BarCategory)
+        : existing.category,
+      price:
+        body.price !== undefined && Number.isFinite(Number(body.price)) && Number(body.price) > 0
+          ? Math.round(Number(body.price))
+          : existing.price,
+      costPrice:
+        body.costPrice !== undefined
+          ? body.costPrice === '' || body.costPrice === null
+            ? undefined
+            : Math.max(0, Math.round(Number(body.costPrice) || 0))
+          : existing.costPrice,
+      volume: body.volume !== undefined ? cleanString(body.volume, 60) || existing.volume : existing.volume,
+      abv: body.abv !== undefined ? cleanString(body.abv, 20) || undefined : existing.abv,
+      description:
+        body.description !== undefined ? cleanString(body.description, 600) : existing.description,
+      tastingNotes:
+        body.tastingNotes !== undefined
+          ? cleanString(body.tastingNotes, 140) || undefined
+          : existing.tastingNotes,
+      mediaKey: VALID_MEDIA_KEYS.includes(nextMedia) ? nextMedia : existing.mediaKey,
+      stockQty:
+        body.stockQty !== undefined && Number.isFinite(Number(body.stockQty))
+          ? Math.max(0, Math.min(9999, Math.floor(Number(body.stockQty))))
+          : existing.stockQty,
+      available: body.available !== undefined ? Boolean(body.available) : existing.available,
+      featured: body.featured !== undefined ? Boolean(body.featured) : existing.featured,
+      tag: body.tag !== undefined ? cleanString(body.tag, 40) || undefined : existing.tag,
+      updatedAt: new Date().toISOString(),
+    };
+
+    list[idx] = updated;
+    store.barMenu = list;
+    writeStore(store);
+
+    res.json({ item: updated });
+  });
+
+  app.delete('/api/admin/bar-menu/:id', requireAdmin, (req, res) => {
+    const id = cleanString(req.params.id, 80);
+    const store = readStore();
+    const list = store.barMenu ?? [];
+    const next = list.filter((b) => b.id !== id);
+    if (next.length === list.length) {
+      res.status(404).json({ error: 'ไม่พบเมนูที่ต้องการลบ' });
+      return;
+    }
+    store.barMenu = next;
+    writeStore(store);
+    res.json({ success: true });
+  });
+
+  app.patch('/api/admin/tables/:id', requireAdmin, (req, res) => {
+    const id = cleanString(req.params.id, 80);
+    const body = req.body as Record<string, unknown>;
+    const store = readStore();
+    const tables = store.tables ?? [];
+    const table = tables.find((t) => t.id === id);
+    if (!table) {
+      res.status(404).json({ error: 'ไม่พบโต๊ะที่ระบุ' });
+      return;
+    }
+    if (body.status !== undefined) {
+      const status = body.status as TableStatus;
+      if (!VALID_TABLE_STATUSES.includes(status)) {
+        res.status(400).json({ error: 'สถานะโต๊ะไม่ถูกต้อง' });
+        return;
+      }
+      table.status = status;
+    }
+    if (body.minSpend !== undefined && Number.isFinite(Number(body.minSpend))) {
+      table.minSpend = Math.max(0, Math.round(Number(body.minSpend)));
+    }
+    store.tables = tables;
+    writeStore(store);
+    res.json({ table });
+  });
+
+  app.patch('/api/admin/reservations/:id', requireAdmin, (req, res) => {
+    const id = cleanString(req.params.id, 80);
+    const body = req.body as Record<string, unknown>;
+    const store = readStore();
+    const reservations = store.reservations ?? [];
+    const reservation = reservations.find((r) => r.id === id);
+    if (!reservation) {
+      res.status(404).json({ error: 'ไม่พบรายการจองโต๊ะนี้' });
+      return;
+    }
+    if (body.status !== undefined) {
+      const status = body.status as ReservationStatus;
+      if (!VALID_RESERVATION_STATUSES.includes(status)) {
+        res.status(400).json({ error: 'สถานะการจองไม่ถูกต้อง' });
+        return;
+      }
+      reservation.status = status;
+      // Sync live table indicator status thoughtfully
+      const table = (store.tables ?? []).find((t) => t.id === reservation.tableId);
+      if (table && table.status !== 'maintenance') {
+        if (status === 'seated') table.status = 'occupied';
+        else if (status === 'confirmed') table.status = 'reserved';
+        else if (status === 'completed' || status === 'cancelled') table.status = 'available';
+      }
+    }
+    if (body.note !== undefined) {
+      reservation.note = cleanString(body.note, 300) || undefined;
+    }
+    reservation.updatedAt = new Date().toISOString();
+    store.reservations = reservations;
+    writeStore(store);
+    res.json({ reservation, tables: store.tables });
+  });
+
+  app.delete('/api/admin/reservations/:id', requireAdmin, (req, res) => {
+    const id = cleanString(req.params.id, 80);
+    const store = readStore();
+    const list = store.reservations ?? [];
+    const next = list.filter((r) => r.id !== id);
+    if (next.length === list.length) {
+      res.status(404).json({ error: 'ไม่พบรายการจองที่ต้องการลบ' });
+      return;
+    }
+    store.reservations = next;
+    writeStore(store);
+    res.json({ success: true });
   });
 
   // Vite dev middleware vs Production static serving

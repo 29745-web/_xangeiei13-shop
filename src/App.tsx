@@ -14,20 +14,28 @@ import {
   Code2,
 } from 'lucide-react';
 import type {
+  BarMenuItem,
+  BookedSlotSummary,
   CartItem,
+  LoungeTable,
   Order,
+  PreOrderItem,
   ProductCategory,
   PromoCode,
   ShirtColorway,
   ShirtProduct,
   ShirtSize,
   StoreSettings,
+  TableReservation,
 } from './types';
 import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from './firebase';
 import { fetchPublicPromotions } from './services/firestoreStore';
+import { GENERATED_MEDIA } from './assets/generatedMedia';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header, type ActivePage } from './components/Header';
+import { LoungeSection } from './components/LoungeSection';
+import { TableBookingSection } from './components/TableBookingSection';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { CustomStudioSection } from './components/CustomStudioSection';
@@ -50,8 +58,12 @@ const DEFAULT_SETTINGS: StoreSettings = {
   publicUrl: '',
 };
 
-const FILTER_CATEGORIES: ('ทั้งหมด' | ProductCategory)[] = [
+type CatalogFilter = 'ทั้งหมด' | 'Polo Ralph Lauren' | 'CROWNLINE' | ProductCategory;
+
+const FILTER_CATEGORIES: CatalogFilter[] = [
   'ทั้งหมด',
+  'Polo Ralph Lauren',
+  'CROWNLINE',
   'เสื้อโปโล',
   'เสื้อยืดสตรีท',
   'เสื้อกีฬา',
@@ -63,11 +75,15 @@ export default function App() {
   const [products, setProducts] = useState<ShirtProduct[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
   const [promotions, setPromotions] = useState<PromoCode[]>([]);
+  const [barMenu, setBarMenu] = useState<BarMenuItem[]>([]);
+  const [tables, setTables] = useState<LoungeTable[]>([]);
+  const [bookedSlots, setBookedSlots] = useState<BookedSlotSummary[]>([]);
+  const [preOrderItems, setPreOrderItems] = useState<PreOrderItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
 
   // Storefront filters
-  const [selectedCategory, setSelectedCategory] = useState<'ทั้งหมด' | ProductCategory>('ทั้งหมด');
+  const [selectedCategory, setSelectedCategory] = useState<CatalogFilter>('ทั้งหมด');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
@@ -84,9 +100,27 @@ export default function App() {
   const [codeModalOpen, setCodeModalOpen] = useState(false);
   const [exportMsg, setExportMsg] = useState('');
 
+  const loadLounge = useCallback(async () => {
+    try {
+      const res = await fetch('/api/lounge');
+      if (res.ok) {
+        const data = (await res.json()) as {
+          barMenu: BarMenuItem[];
+          tables: LoungeTable[];
+          bookedSlots: BookedSlotSummary[];
+        };
+        setBarMenu(data.barMenu ?? []);
+        setTables(data.tables ?? []);
+        setBookedSlots(data.bookedSlots ?? []);
+      }
+    } catch {
+      // Keep current lounge state on transient error
+    }
+  }, []);
+
   const loadStorefront = useCallback(async () => {
     try {
-      const res = await fetch('/api/storefront');
+      const [res] = await Promise.all([fetch('/api/storefront'), loadLounge()]);
       let fallbackProducts: ShirtProduct[] = [];
       let fallbackSettings = DEFAULT_SETTINGS;
       let fallbackPromos: PromoCode[] = [];
@@ -117,9 +151,12 @@ export default function App() {
         if (!fsProductsSnap.empty) {
           const fsProducts = fsProductsSnap.docs.map((d) => {
             const data = d.data();
+            const isPrl =
+              d.id.startsWith('prod-prl-') || data.brand === 'Polo Ralph Lauren';
             return {
               id: d.id,
               sku: data.sku ?? '',
+              brand: data.brand ?? (isPrl ? 'Polo Ralph Lauren' : 'CROWNLINE'),
               name: data.name ?? '',
               subtitle: data.subtitle ?? '',
               category: data.category ?? 'เสื้อโปโล',
@@ -137,11 +174,16 @@ export default function App() {
               active: Boolean(data.active),
               tag: data.tag,
               posterImage: data.posterImage,
+              mediaKey:
+                data.mediaKey ?? (isPrl ? 'polo_rl_collection' : 'crownline_lookbook'),
               description: data.description ?? '',
               createdAt: new Date().toISOString(),
             } as ShirtProduct;
           });
-          setProducts(fsProducts);
+          // Merge any server catalog items not yet synced into Firestore (e.g. Polo Ralph Lauren)
+          const existingIds = new Set(fsProducts.map((p) => p.id));
+          const extraFromServer = fallbackProducts.filter((p) => !existingIds.has(p.id));
+          setProducts([...fsProducts, ...extraFromServer]);
         } else {
           setProducts(fallbackProducts);
         }
@@ -174,7 +216,7 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadLounge]);
 
   useEffect(() => {
     void loadStorefront();
@@ -258,13 +300,65 @@ export default function App() {
     setTimeout(() => scrollToSection('track-order'), 80);
   };
 
+  const handleAddPreOrder = (item: BarMenuItem) => {
+    setPreOrderItems((prev) => {
+      const existing = prev.find((p) => p.menuItemId === item.id);
+      if (existing) {
+        return prev.map((p) =>
+          p.menuItemId === item.id ? { ...p, quantity: p.quantity + 1 } : p
+        );
+      }
+      return [
+        ...prev,
+        { menuItemId: item.id, name: item.name, price: item.price, quantity: 1 },
+      ];
+    });
+  };
+
+  const handleUpdatePreOrderQty = (menuItemId: string, delta: number) => {
+    setPreOrderItems((prev) =>
+      prev
+        .map((p) =>
+          p.menuItemId === menuItemId ? { ...p, quantity: p.quantity + delta } : p
+        )
+        .filter((p) => p.quantity > 0)
+    );
+  };
+
+  const handleRemovePreOrder = (menuItemId: string) => {
+    setPreOrderItems((prev) => prev.filter((p) => p.menuItemId !== menuItemId));
+  };
+
+  const handleReservationCreated = (reservation: TableReservation) => {
+    setPreOrderItems([]);
+    setBookedSlots((prev) => [
+      ...prev,
+      {
+        tableId: reservation.tableId,
+        date: reservation.date,
+        timeSlot: reservation.timeSlot,
+        status: reservation.status,
+      },
+    ]);
+    void loadLounge();
+  };
+
   const filteredProducts = products
     .filter((p) => {
-      const matchCategory = selectedCategory === 'ทั้งหมด' || p.category === selectedCategory;
+      const isPrl = p.brand === 'Polo Ralph Lauren' || p.id.startsWith('prod-prl-');
+      const matchCategory =
+        selectedCategory === 'ทั้งหมด'
+          ? true
+          : selectedCategory === 'Polo Ralph Lauren'
+            ? isPrl
+            : selectedCategory === 'CROWNLINE'
+              ? !isPrl
+              : p.category === selectedCategory;
       const q = searchQuery.trim().toLowerCase();
       const matchQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
+        (p.brand ?? '').toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.fabric.toLowerCase().includes(q);
@@ -326,7 +420,26 @@ export default function App() {
           />
         ) : (
         <main className="flex-1">
-          {/* 1. Storefront Hero Section */}
+          {/* 0. New Bar / Lounge Showcase & Interactive Menu */}
+          <LoungeSection
+            menuItems={barMenu}
+            loading={loading}
+            preOrderItems={preOrderItems}
+            onAddPreOrder={handleAddPreOrder}
+            onJumpToBooking={() => scrollToSection('table-booking')}
+          />
+
+          {/* 0.5 Interactive Table Reservation & Lookup */}
+          <TableBookingSection
+            tables={tables}
+            bookedSlots={bookedSlots}
+            preOrderItems={preOrderItems}
+            onUpdatePreOrderQty={handleUpdatePreOrderQty}
+            onRemovePreOrder={handleRemovePreOrder}
+            onReservationCreated={handleReservationCreated}
+          />
+
+          {/* 1. Storefront Apparel Hero Section (with original brand poster) */}
           <section
             id="hero"
             className="text-white border-b border-neutral-800"
@@ -500,10 +613,10 @@ export default function App() {
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-orange-600 mb-2">
-                    Collection Catalog
+                    CROWNLINE &amp; Polo Ralph Lauren Boutique
                   </p>
                   <h2 className="text-3xl font-bold text-[#111215] text-balance">
-                    รวมแบบเสื้อ CROWNLINE ทุกสไตล์
+                    รวมแบบเสื้อ CROWNLINE และคอลเลกชัน Polo Ralph Lauren
                   </h2>
                 </div>
 
@@ -533,6 +646,59 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Generated Editorial Lookbook Banners for the Existing Apparel Page */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('Polo Ralph Lauren')}
+                  className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-[#14213D] text-left cursor-pointer"
+                >
+                  <img
+                    src={GENERATED_MEDIA.polo_rl_collection}
+                    alt="Polo Ralph Lauren Classic Pique Collection"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+                      Heritage Edit
+                    </span>
+                    <h3 className="text-lg font-bold text-white mt-0.5">
+                      Polo Ralph Lauren Collection
+                    </h3>
+                    <p className="text-xs text-stone-200 mt-1">
+                      เสื้อโปโลปิเก้คลาสสิก เสื้อยืด Old Money และฮู้ดดี้คลับเฮาส์
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('CROWNLINE')}
+                  className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-[#141518] text-left cursor-pointer"
+                >
+                  <img
+                    src={GENERATED_MEDIA.crownline_lookbook}
+                    alt="CROWNLINE Streetwear and Athletic Polo Lookbook"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-orange-300">
+                      Signature Streetwear
+                    </span>
+                    <h3 className="text-lg font-bold text-white mt-0.5">
+                      CROWNLINE Apparel Lookbook
+                    </h3>
+                    <p className="text-xs text-stone-200 mt-1">
+                      โปโลลายเฉียงสปอร์ต เสื้อยืดโอเวอร์ไซส์ และฮู้ดดี้ผ้าฟลีซหนานุ่ม
+                    </p>
+                  </div>
+                </button>
+              </div>
+
               {/* Category Filter Segmented Control */}
               <div className="flex items-center gap-1.5 p-1 bg-neutral-200/70 rounded-xl w-fit max-w-full overflow-x-auto mb-8">
                 {FILTER_CATEGORIES.map((cat) => {
@@ -544,7 +710,9 @@ export default function App() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-white text-[#111215] shadow-xs'
+                          ? cat === 'Polo Ralph Lauren'
+                            ? 'bg-[#14213D] text-white shadow-xs'
+                            : 'bg-white text-[#111215] shadow-xs'
                           : 'text-neutral-600 hover:text-[#111215]'
                       }`}
                     >
@@ -729,10 +897,27 @@ export default function App() {
               <div className="flex flex-col items-start gap-2">
                 <button
                   type="button"
-                  onClick={() => scrollToSection('catalog')}
+                  onClick={() => scrollToSection('lounge')}
+                  className="text-neutral-400 hover:text-amber-300 cursor-pointer"
+                >
+                  ร้านเหล้า &amp; เมนูเครื่องดื่ม
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('table-booking')}
+                  className="text-neutral-400 hover:text-amber-300 cursor-pointer"
+                >
+                  จองโต๊ะออนไลน์
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('Polo Ralph Lauren');
+                    scrollToSection('catalog');
+                  }}
                   className="text-neutral-400 hover:text-white cursor-pointer"
                 >
-                  คอลเลกชันเสื้อทั้งหมด
+                  Polo Ralph Lauren &amp; CROWNLINE
                 </button>
                 <button
                   type="button"
@@ -751,7 +936,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActivePage('admin')}
-                  className="text-orange-400 hover:text-orange-300 font-semibold cursor-pointer"
+                  className="text-amber-400 hover:text-amber-300 font-semibold cursor-pointer"
                 >
                   เข้าสู่ระบบหลังบ้าน (Admin)
                 </button>
@@ -760,8 +945,8 @@ export default function App() {
           </div>
 
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
-            <span>© {new Date().getFullYear()} CROWNLINE — Wear Your Style</span>
-            <span>คุณภาพพรีเมียม · เนื้อผ้านุ่มใส่สบาย · ดีไซน์ทันสมัย</span>
+            <span>© {new Date().getFullYear()} CROWNLINE — Lounge, Bar &amp; Apparel Boutique</span>
+            <span>เครื่องดื่มแอลกอฮอล์สำหรับผู้มีอายุ 20 ปีขึ้นไปเท่านั้น · ดื่มอย่างรับผิดชอบ</span>
           </div>
         </footer>
       )}

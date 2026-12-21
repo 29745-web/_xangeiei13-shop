@@ -27,6 +27,7 @@ export interface ShirtColorway {
 export interface ShirtProduct {
   id: string;
   sku: string;
+  brand?: string;
   name: string;
   subtitle: string;
   category: ProductCategory;
@@ -43,6 +44,7 @@ export interface ShirtProduct {
   active: boolean;
   tag?: string;
   posterImage?: string;
+  mediaKey?: string;
   description: string;
   createdAt: string;
   updatedAt?: string;
@@ -214,3 +216,139 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cod: 'เก็บเงินปลายทาง (COD)',
   transfer: 'โอนผ่านธนาคาร',
 };
+
+// --- Bar / Lounge & Table Reservation Types ---
+
+export type BarCategory =
+  | 'ค็อกเทลซิกเนเจอร์'
+  | 'วิสกี้ & เหล้าขวด'
+  | 'คราฟต์เบียร์'
+  | 'ไวน์ & สปาร์กลิง'
+  | 'ม็อกเทล & มิกเซอร์'
+  | 'อาหารและกับแกล้ม';
+
+export interface BarMenuItem {
+  id: string;
+  sku: string;
+  name: string;
+  nameEn: string;
+  category: BarCategory;
+  price: number;
+  costPrice?: number;
+  volume: string;
+  abv?: string;
+  description: string;
+  tastingNotes?: string;
+  mediaKey: 'cocktails' | 'whiskey' | 'bar_food' | 'lounge_hero';
+  stockQty: number;
+  available: boolean;
+  featured: boolean;
+  tag?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export type TableZone =
+  | 'VIP Lounge'
+  | 'Rooftop'
+  | 'Counter Bar'
+  | 'Acoustic Stage'
+  | 'Outdoor Garden';
+
+export type TableStatus = 'available' | 'reserved' | 'occupied' | 'maintenance';
+
+export interface LoungeTable {
+  id: string;
+  code: string;
+  name: string;
+  zone: TableZone;
+  capacity: number;
+  minSpend: number;
+  bookingFee: number;
+  status: TableStatus;
+  features: string[];
+  description: string;
+}
+
+export type ReservationStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'seated'
+  | 'completed'
+  | 'cancelled';
+
+export interface PreOrderItem {
+  menuItemId: string;
+  name: string;
+  price: number;
+  quantity: number;
+}
+
+export interface TableReservation {
+  id: string;
+  reservationCode: string;
+  customerName: string;
+  customerPhone: string;
+  customerContact?: string;
+  guestCount: number;
+  date: string;
+  timeSlot: string;
+  tableId: string;
+  tableCode: string;
+  tableZone: TableZone;
+  preOrderItems?: PreOrderItem[];
+  totalPreOrder?: number;
+  occasion?: string;
+  note?: string;
+  status: ReservationStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BookedSlotSummary {
+  tableId: string;
+  date: string;
+  timeSlot: string;
+  status: ReservationStatus;
+}
+
+export const BAR_CATEGORIES: BarCategory[] = [
+  'ค็อกเทลซิกเนเจอร์',
+  'วิสกี้ & เหล้าขวด',
+  'คราฟต์เบียร์',
+  'ไวน์ & สปาร์กลิง',
+  'ม็อกเทล & มิกเซอร์',
+  'อาหารและกับแกล้ม',
+];
+
+export const TABLE_ZONES: TableZone[] = [
+  'VIP Lounge',
+  'Rooftop',
+  'Acoustic Stage',
+  'Counter Bar',
+  'Outdoor Garden',
+];
+
+export const TABLE_STATUS_LABELS: Record<TableStatus, string> = {
+  available: 'ว่าง',
+  reserved: 'ถูกจองแล้ว',
+  occupied: 'มีลูกค้าใช้งาน',
+  maintenance: 'ปิดปรับปรุง',
+};
+
+export const RESERVATION_STATUS_LABELS: Record<ReservationStatus, string> = {
+  pending: 'รอยืนยัน',
+  confirmed: 'ยืนยันแล้ว',
+  seated: 'เข้ารับโต๊ะแล้ว',
+  completed: 'เสร็จสิ้น',
+  cancelled: 'ยกเลิก',
+};
+
+export const LOUNGE_TIME_SLOTS: string[] = [
+  '18:00 - 20:00',
+  '19:30 - 21:30',
+  '20:30 - 23:00',
+  '21:30 - 00:00',
+  '22:30 - 02:00',
+];
+

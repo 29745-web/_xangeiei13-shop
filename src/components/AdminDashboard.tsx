@@ -30,6 +30,8 @@ import {
   Cloud,
   UserPlus,
   KeyRound,
+  Wine,
+  CalendarCheck,
 } from 'lucide-react';
 import {
   CUSTOMER_TIERS,
@@ -39,10 +41,12 @@ import {
   SHIRT_SIZES,
   SILHOUETTE_LABELS,
   type AdminUserRecord,
+  type BarMenuItem,
   type CustomerRecord,
   type CustomerTier,
   type ExpenseCategory,
   type ExpenseRecord,
+  type LoungeTable,
   type Order,
   type OrderStatus,
   type ProductCategory,
@@ -51,6 +55,7 @@ import {
   type ShirtSilhouette,
   type ShirtSize,
   type StoreSettings,
+  type TableReservation,
 } from '../types';
 import {
   auth,
@@ -83,6 +88,7 @@ import {
   OrderStatusDistribution,
   RevenueTrendChart,
 } from './AdminCharts';
+import { AdminBarMenuPanel, AdminReservationsPanel } from './AdminLoungePanels';
 
 interface AdminDashboardProps {
   onBackToStore: () => void;
@@ -93,6 +99,8 @@ interface AdminDashboardProps {
 
 type AdminTab =
   | 'overview'
+  | 'bar_menu'
+  | 'reservations'
   | 'products'
   | 'orders'
   | 'customers'
@@ -334,6 +342,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [expenses, setExpenses] = useState<ExpenseRecord[]>([]);
   const [promotions, setPromotions] = useState<PromoCode[]>([]);
   const [admins, setAdmins] = useState<AdminUserRecord[]>([]);
+  const [barMenu, setBarMenu] = useState<BarMenuItem[]>([]);
+  const [tables, setTables] = useState<LoungeTable[]>([]);
+  const [reservations, setReservations] = useState<TableReservation[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(
     seedSettings ?? DEFAULT_STORE_SETTINGS
   );
@@ -497,6 +508,43 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     [onStorefrontUpdated, seedProducts, seedSettings]
   );
 
+  const loadLoungeAdminData = useCallback(
+    async (tokenOverride?: string) => {
+      const tk = tokenOverride ?? localToken;
+      try {
+        if (tk) {
+          const res = await fetch('/api/admin/lounge', {
+            headers: { Authorization: `Bearer ${tk}` },
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              barMenu?: BarMenuItem[];
+              tables?: LoungeTable[];
+              reservations?: TableReservation[];
+            };
+            setBarMenu(data.barMenu ?? []);
+            setTables(data.tables ?? []);
+            setReservations(data.reservations ?? []);
+            onStorefrontUpdated();
+            return;
+          }
+        }
+        const pubRes = await fetch('/api/lounge');
+        if (pubRes.ok) {
+          const pubData = (await pubRes.json()) as {
+            barMenu?: BarMenuItem[];
+            tables?: LoungeTable[];
+          };
+          setBarMenu(pubData.barMenu ?? []);
+          setTables(pubData.tables ?? []);
+        }
+      } catch {
+        // Ignore transient errors
+      }
+    },
+    [localToken, onStorefrontUpdated]
+  );
+
   const loadLocalAdminData = useCallback(async (token: string) => {
     setLoadingData(true);
     try {
@@ -529,11 +577,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         drafts[o.id] = o.trackingNumber ?? '';
       }
       setTrackingDrafts(drafts);
+      await loadLoungeAdminData(token);
       return true;
     } finally {
       setLoadingData(false);
     }
-  }, []);
+  }, [loadLoungeAdminData]);
+
+  useEffect(() => {
+    void loadLoungeAdminData();
+  }, [loadLoungeAdminData]);
 
   useEffect(() => {
     const checkLocalStatus = async () => {
@@ -1515,8 +1568,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       iconBg: 'bg-indigo-100 text-indigo-700',
     },
     {
+      id: 'bar_menu',
+      label: 'เมนูร้านเหล้า',
+      icon: Wine,
+      badge: barMenu.length,
+      iconBg: 'bg-amber-100 text-amber-700',
+    },
+    {
+      id: 'reservations',
+      label: 'จองโต๊ะ & ผังโต๊ะ',
+      icon: CalendarCheck,
+      badge: reservations.filter((r) => r.status === 'pending').length || undefined,
+      iconBg: 'bg-emerald-100 text-emerald-700',
+    },
+    {
       id: 'products',
-      label: 'สินค้า & สต็อก',
+      label: 'เสื้อ & Polo RL',
       icon: Shirt,
       badge: products.length,
       iconBg: 'bg-orange-100 text-orange-700',
@@ -1533,7 +1600,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       label: 'ลูกค้า CRM',
       icon: Users,
       badge: allCustomersDisplay.length,
-      iconBg: 'bg-emerald-100 text-emerald-700',
+      iconBg: 'bg-teal-100 text-teal-700',
     },
     {
       id: 'finance',
@@ -1622,6 +1689,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   void loadLocalAdminData(localToken);
                 } else if (googleUser) {
                   void refreshCloudData(googleUser, isOwner);
+                  void loadLoungeAdminData();
                 }
               }}
               disabled={loadingData}
@@ -1809,6 +1877,92 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
+              {/* Lounge, Reservations & Polo Ralph Lauren Snapshot Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('bar_menu')}
+                  className="text-left bg-white border border-slate-200/80 hover:border-amber-400 rounded-2xl p-4 shadow-xs flex items-center justify-between transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">เมนูร้านเหล้า &amp; กับแกล้ม</p>
+                    <p className="text-2xl font-extrabold text-slate-900 font-mono-num mt-1">
+                      {barMenu.length}
+                    </p>
+                    <p className="text-[11px] text-amber-600 font-medium mt-0.5 font-mono-num">
+                      เปิดขาย {barMenu.filter((b) => b.available).length} รายการ
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600">
+                    <Wine className="w-5 h-5" />
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('reservations')}
+                  className="text-left bg-white border border-slate-200/80 hover:border-emerald-400 rounded-2xl p-4 shadow-xs flex items-center justify-between transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">คิวจองโต๊ะร้านเหล้า</p>
+                    <p className="text-2xl font-extrabold text-slate-900 font-mono-num mt-1">
+                      {reservations.length}
+                    </p>
+                    <p className="text-[11px] text-emerald-600 font-medium mt-0.5 font-mono-num">
+                      รอยืนยัน {reservations.filter((r) => r.status === 'pending').length} คิว
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
+                    <CalendarCheck className="w-5 h-5" />
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('reservations')}
+                  className="text-left bg-white border border-slate-200/80 hover:border-sky-400 rounded-2xl p-4 shadow-xs flex items-center justify-between transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">โต๊ะว่างพร้อมรับลูกค้า</p>
+                    <p className="text-2xl font-extrabold text-slate-900 font-mono-num mt-1">
+                      {tables.filter((t) => t.status === 'available').length}/{tables.length}
+                    </p>
+                    <p className="text-[11px] text-sky-600 font-medium mt-0.5 font-mono-num">
+                      มีลูกค้า {tables.filter((t) => t.status === 'occupied').length} โต๊ะ
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-sky-50 text-sky-600">
+                    <Users className="w-5 h-5" />
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('products')}
+                  className="text-left bg-white border border-slate-200/80 hover:border-indigo-400 rounded-2xl p-4 shadow-xs flex items-center justify-between transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">Polo Ralph Lauren &amp; เสื้อ</p>
+                    <p className="text-2xl font-extrabold text-slate-900 font-mono-num mt-1">
+                      {products.length}
+                    </p>
+                    <p className="text-[11px] text-indigo-600 font-medium mt-0.5 font-mono-num">
+                      Polo RL{' '}
+                      {
+                        products.filter(
+                          (p) =>
+                            p.brand === 'Polo Ralph Lauren' || p.id.startsWith('prod-prl-')
+                        ).length
+                      }{' '}
+                      แบบ
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600">
+                    <Shirt className="w-5 h-5" />
+                  </div>
+                </button>
+              </div>
+
               {/* Charts Row */}
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
                 <div className="xl:col-span-7">
@@ -1919,6 +2073,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           )}
 
           {/* 2. PRODUCTS & INVENTORY TAB */}
+          {/* 1.5 BAR & LOUNGE MENU TAB */}
+          {activeTab === 'bar_menu' && (
+            <div className="bg-slate-950 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-md">
+              <AdminBarMenuPanel
+                barMenu={barMenu}
+                localToken={localToken}
+                onRefresh={() => loadLoungeAdminData()}
+                onNotice={(msg) => setToastMsg(msg)}
+                onError={(msg) => setToastMsg(msg)}
+              />
+            </div>
+          )}
+
+          {/* 1.6 LOUNGE TABLE & RESERVATIONS TAB */}
+          {activeTab === 'reservations' && (
+            <div className="bg-slate-950 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-md">
+              <AdminReservationsPanel
+                tables={tables}
+                reservations={reservations}
+                localToken={localToken}
+                onRefresh={() => loadLoungeAdminData()}
+                onNotice={(msg) => setToastMsg(msg)}
+                onError={(msg) => setToastMsg(msg)}
+              />
+            </div>
+          )}
+
           {activeTab === 'products' && (
             <div className="space-y-5">
               <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
