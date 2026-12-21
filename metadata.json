@@ -1,0 +1,6 @@
+{
+  "name": "CROWNLINE — Wear Your Style",
+  "description": "ร้านค้าออนไลน์แบรนด์เสื้อโปโลและสตรีทแวร์ CROWNLINE คุณภาพพรีเมียม มีหลายแบบให้เลือก พร้อมระบบสั่งทำชื่อ-เลขและระบบจัดการหลังบ้านครบวงจร",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

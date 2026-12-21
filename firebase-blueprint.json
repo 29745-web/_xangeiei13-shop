@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product with silhouette, colorways, size stock, and pricing.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": ["เสื้อโปโล", "เสื้อยืดสตรีท", "เสื้อกีฬา", "เสื้อฮู้ดดี้"]
+        },
+        "fabric": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "silhouette": {
+          "type": "string",
+          "enum": [
+            "polo-slash",
+            "polo-classic",
+            "polo-stripe",
+            "polo-varsity",
+            "tshirt-oversize",
+            "tshirt-minimal",
+            "jersey-esport",
+            "hoodie-club"
+          ]
+        },
+        "colorways": { "type": "array" },
+        "stockBySize": { "type": "object" },
+        "allowCustomPrint": { "type": "boolean" },
+        "customPrintFee": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "tag": { "type": "string", "maxLength": 40 },
+        "posterImage": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sku",
+        "name",
+        "category",
+        "fabric",
+        "price",
+        "silhouette",
+        "colorways",
+        "stockBySize",
+        "allowCustomPrint",
+        "customPrintFee",
+        "featured",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer apparel order with line items, shipping info, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "customerAddress": { "type": "string", "maxLength": 400 },
+        "customerNote": { "type": "string", "maxLength": 300 },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["promptpay", "cod", "transfer"]
+        },
+        "promoCode": { "type": "string", "maxLength": 32 },
+        "discount": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "producing", "shipped", "completed", "cancelled"]
+        },
+        "trackingNumber": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "customerName",
+        "customerPhone",
+        "customerAddress",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer profile with order count and total spend.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 400 },
+        "tier": { "type": "string", "enum": ["ทั่วไป", "ลูกค้าประจำ", "VIP"] },
+        "totalOrders": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "tier", "totalOrders", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Store operating expense or revenue ledger entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["ค่าผ้าและตัดเย็บ", "ค่าสกรีนและปัก", "ค่าจัดส่งและแพ็ก", "ค่าการตลาดและแอด", "อื่นๆ"]
+        },
+        "amount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Discount coupon code for the storefront cart.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 120 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minSpend": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountType", "discountValue", "minSpend", "active", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin member linked by Google UID or email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration and contact settings.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "freeShippingThreshold": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "promptPayId": { "type": "string", "maxLength": 40 },
+        "contactLine": { "type": "string", "maxLength": 60 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "publicUrl": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "freeShippingThreshold",
+        "shippingFee",
+        "promptPayId",
+        "contactLine",
+        "contactPhone",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Active clothing products catalog and inventory."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders managed in the admin console."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer CRM profiles and purchase history."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expense records for profit calculation."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Storefront discount coupons and promotional campaigns."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized Google Admin accounts."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global storefront configuration document."
+    }
+  }
+}
